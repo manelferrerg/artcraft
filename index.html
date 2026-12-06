@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0c">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:,">
+<meta name="apple-mobile-web-app-title" content="ArtCraft">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <title>ArtCraft frente a Adobe · seguimiento</title>
 <style>
 :root{
@@ -35,16 +37,19 @@ a:hover{text-decoration:underline}
 .cmyk-tira i:nth-child(2){background:var(--magenta)}
 .cmyk-tira i:nth-child(3){background:var(--amarillo)}
 .cmyk-tira i:nth-child(4){background:#e8e8ea}
-.kicker{font-size:11px;letter-spacing:.14em;color:var(--tx3)}
+.kicker{font-size:11px;letter-spacing:.1em;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 h1{font-size:31px;line-height:1.08;margin:8px 0 10px;font-weight:760;letter-spacing:-.015em}
 .entradilla{margin:0 0 14px;color:var(--tx2);max-width:62ch}
 .estado-datos{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;color:var(--tx2);margin:0 0 14px}
 .estado-datos b{color:var(--tx3);font-weight:500;letter-spacing:.08em;margin-right:5px}
-.acciones{display:flex;flex-wrap:wrap;gap:8px}
-.btn{font:600 14px/1 var(--sans);color:var(--tx);background:var(--panel3);border:1px solid var(--line2);border-radius:8px;padding:10px 14px;cursor:pointer}
+.acciones{display:flex;flex-wrap:nowrap;gap:8px}
+.btn{font:600 14px/1 var(--sans);color:var(--tx);background:var(--panel3);border:1px solid var(--line2);border-radius:8px;padding:10px 14px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;box-shadow:0 2px 0 rgba(0,0,0,.45);transition:transform .08s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease,color .15s ease}
 .btn:hover{background:#323238}
+.btn:active,.btn.pulsado{transform:translateY(2px) scale(.97);box-shadow:inset 0 2px 6px rgba(0,0,0,.55)}
+.btn[aria-pressed="true"]{background:rgba(76,157,248,.2);border-color:var(--azul);color:#cfe4ff}
 .btn.primario{background:var(--azul);border-color:var(--azul);color:#fff}
 .btn.primario:hover{background:#3a8ef0}
+.btn.primario:active,.btn.primario.pulsado{background:#2f7fe0}
 .aviso{margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(76,157,248,.1);border:1px solid rgba(76,157,248,.45);font-size:13.5px;color:var(--tx)}
 .aviso.ok{background:rgba(63,185,80,.1);border-color:rgba(63,185,80,.45)}
 
@@ -58,18 +63,19 @@ h1{font-size:31px;line-height:1.08;margin:8px 0 10px;font-weight:760;letter-spac
 details>summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 details>summary::-webkit-details-marker{display:none}
 summary:focus-visible{outline:2px solid var(--azul);outline-offset:-2px}
-.chev{flex:none;width:24px;height:24px;display:inline-grid;place-items:center;color:var(--tx2);transition:transform .18s ease}
+/* Sin animaciones ni transiciones CSS dentro de los desplegables: Safari en el iPhone las deja
+   congeladas en su primer fotograma y el contenido no se ve. El efecto de apertura se hace
+   con JavaScript (más abajo), y solo cuando el contenido ya está a la vista. */
+.chev{flex:none;width:24px;height:24px;display:inline-grid;place-items:center;color:var(--tx2)}
 .chev::before{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateX(-2px) rotate(-45deg)}
 details[open]>summary>.chev{transform:rotate(90deg)}
-details[open]>.cuerpo,details[open]>.app-cuerpo,details[open]>.sub-cuerpo{animation:aparecer .18s ease-out}
-@keyframes aparecer{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
-.panel>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:650;font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.panel>summary{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:650;font-size:15px;border-radius:11px}
 .panel>summary>.chev{margin-left:auto}
 .panel>summary .rango{font-size:11.5px;color:var(--tx2);font-weight:400}
 .panel>summary:hover{background:var(--panel2)}
-.panel[open]>summary{background:var(--panel2);border-bottom:1px solid var(--line)}
+.panel[open]>summary{background:var(--panel2);border-bottom:1px solid var(--line);border-radius:11px 11px 0 0}
 .panel>.cuerpo{padding:12px 14px 16px;font-size:14px}
 .panel>.cuerpo p{color:var(--tx2);margin:8px 0}
 .ico-nov{width:24px;height:24px;border-radius:6px;display:inline-grid;place-items:center;background:rgba(76,157,248,.16);color:var(--azul);font-size:14px;flex:none}
@@ -84,11 +90,10 @@ details[open]>.cuerpo,details[open]>.app-cuerpo,details[open]>.sub-cuerpo{animat
 .chip b{color:var(--tx);font-weight:600}
 
 /* ---------- ficha de app ---------- */
-.app{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
-.app::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
-.app>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cab chev" "estado estado" "barras barras";column-gap:8px;padding:14px 10px 12px 16px}
+.app{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;margin:10px 0}
+.app>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cab chev" "estado estado" "barras barras";column-gap:8px;padding:14px 10px 12px 14px;border-radius:9px 11px 11px 9px}
 .app>summary:hover{background:var(--panel2)}
-.app[open]>summary{background:var(--panel2);border-bottom:1px solid var(--line)}
+.app[open]>summary{background:var(--panel2);border-bottom:1px solid var(--line);border-radius:9px 11px 0 0}
 .app>summary>.chev{grid-area:chev;align-self:start;margin-top:10px}
 .app-cab{grid-area:cab;display:grid;grid-template-columns:auto 44px minmax(0,1fr);gap:10px;align-items:center}
 .app-num{font-size:11.5px;color:var(--tx3)}
@@ -131,7 +136,7 @@ details[open]>.cuerpo,details[open]>.app-cuerpo,details[open]>.sub-cuerpo{animat
 .regla .r .b{left:75%;transform:translateX(calc(-100% - 4px))}
 .regla .r .a{right:0}
 
-.app-cuerpo{padding:2px 12px 10px 16px}
+.app-cuerpo{padding:2px 12px 10px 14px}
 .sub+.sub{border-top:1px solid var(--line)}
 .sub>summary{display:flex;align-items:center;gap:9px;padding:13px 0;font-weight:640;font-size:14.5px}
 .sub>summary .num{font-size:11px;color:var(--c);font-weight:600;flex:none;align-self:flex-start;margin-top:3px}
@@ -171,7 +176,7 @@ details[open]>.cuerpo,details[open]>.app-cuerpo,details[open]>.sub-cuerpo{animat
 .callout.azul{border-color:rgba(76,157,248,.42);background:rgba(76,157,248,.07);margin-top:14px}
 .callout.azul b{color:#8cc0ff}
 
-.tabla-env{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.tabla-env{overflow-x:auto;margin:10px 0}
 table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;color:var(--tx2)}
 th{font:500 10px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--tx3)}
@@ -230,10 +235,10 @@ pre.licencia{white-space:pre-wrap;font:11px/1.5 var(--mono);color:var(--tx2);bac
 
 @media (min-width:760px){
   h1{font-size:40px}
-  .app>summary{grid-template-columns:minmax(0,1fr) 300px auto;grid-template-areas:"cab barras chev" "estado barras chev";column-gap:22px;padding:16px 12px 15px 18px}
+  .app>summary{grid-template-columns:minmax(0,1fr) 300px auto;grid-template-areas:"cab barras chev" "estado barras chev";column-gap:22px;padding:16px 12px 15px 16px}
   .barras{margin-top:0;align-self:center}
   .app>summary>.chev{align-self:center;margin-top:0}
-  .app-cuerpo{padding:4px 20px 12px 18px}
+  .app-cuerpo{padding:4px 20px 12px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
@@ -242,14 +247,14 @@ pre.licencia{white-space:pre-wrap;font:11px/1.5 var(--mono);color:var(--tx2);bac
 <div class="envoltura">
   <header class="cabecera" id="arriba">
     <div class="cmyk-tira" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="kicker mono">SEGUIMIENTO · ARTCRAFT ↔ ADOBE · IMPRENTA PRIMERO</div>
+    <div class="kicker mono">SEGUIMIENTO · ARTCRAFT ↔ ADOBE · IMPRENTA</div>
     <h1>ArtCraft frente a Adobe</h1>
-    <p class="entradilla">Las diez apps de ArtCraft que imitan programas de Adobe, ordenadas por cuánto las usas en maquetación. Toca cualquier ficha para desplegarla.</p>
+    <p class="entradilla">Las diez apps de ArtCraft</p>
     <div class="estado-datos mono" id="estado-datos"></div>
     <div class="acciones">
       <button type="button" class="btn primario" id="btn-actualizar"><span aria-hidden="true">↻</span> Actualizar</button>
-      <button type="button" class="btn" id="btn-desplegar">Desplegar todo</button>
-      <button type="button" class="btn" id="btn-plegar">Plegar todo</button>
+      <button type="button" class="btn" id="btn-desplegar" aria-pressed="false" title="Abre todas las fichas">Desplegar</button>
+      <button type="button" class="btn" id="btn-plegar" aria-pressed="false" title="Cierra todas las fichas">Plegar</button>
     </div>
     <div class="aviso" id="aviso" role="status" hidden></div>
   </header>
@@ -982,7 +987,6 @@ function renderTodo(){
         <div class="chips">${chipsResumen(ahora)}</div>
       </div>
       ${panelNovedades(ahora, base)}
-      ${panel('panel-leyenda', 'Cómo leer esta página', LEYENDA)}
     </section>`;
   h += GRUPOS.map(g => {
     const apps = FICHAS.filter(f => f.grupo === g.id);
@@ -998,6 +1002,7 @@ function renderTodo(){
       ${panel('ctx-historial', 'Historial de fotos', historialHTML())}
       ${panel('ctx-metodo', 'Cómo se hace esta página', METODO)}
       ${panel('ctx-creditos', 'Créditos y licencias', CREDITOS)}
+      ${panel('panel-leyenda', 'Cómo leer esta página', LEYENDA)}
     </section>`;
   document.getElementById('principal').innerHTML = h;
   if(habia) document.querySelectorAll('details[id]').forEach(d => { d.open = abiertos.has(d.id); });
@@ -1079,12 +1084,57 @@ document.getElementById('btn-actualizar').addEventListener('click', () => {
   temporizador = setInterval(comprobarEspera, 30000);
 });
 document.addEventListener('visibilitychange', () => { if(!document.hidden && temporizador) comprobarEspera(); });
-document.getElementById('btn-desplegar').addEventListener('click', () => {
+/* ======================= BOTONES Y EFECTOS ======================= */
+// En el iPhone, el estado :active de los botones solo se ve si la página escucha los toques.
+document.addEventListener('touchstart', () => {}, {passive:true});
+const sinMovimiento = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function hundir(btn){
+  btn.classList.add('pulsado');
+  setTimeout(() => btn.classList.remove('pulsado'), 180);
+}
+function marcarBoton(activo){
+  ['btn-desplegar', 'btn-plegar'].forEach(id => {
+    const b = document.getElementById(id);
+    b.setAttribute('aria-pressed', id === activo ? 'true' : 'false');
+  });
+}
+function irAFichas(){
+  const t = document.getElementById('t-imprenta');
+  if(t) t.scrollIntoView({behavior: sinMovimiento ? 'auto' : 'smooth', block:'start'});
+}
+document.getElementById('btn-actualizar').addEventListener('click', e => hundir(e.currentTarget));
+document.getElementById('btn-desplegar').addEventListener('click', e => {
+  hundir(e.currentTarget);
   document.querySelectorAll('details.app, details.sub').forEach(d => { d.open = true; });
+  marcarBoton('btn-desplegar');
+  irAFichas();
 });
-document.getElementById('btn-plegar').addEventListener('click', () => {
+document.getElementById('btn-plegar').addEventListener('click', e => {
+  hundir(e.currentTarget);
   document.querySelectorAll('details.app, details.sub').forEach(d => { d.open = false; });
+  marcarBoton('btn-plegar');
+  irAFichas();
 });
+// Efecto al abrir o cerrar un desplegable con el dedo o el ratón: la flecha gira y el contenido
+// aparece con un fundido. Se lanza en el fotograma siguiente al cambio, cuando el contenido ya
+// se está dibujando; así funciona igual en Safari del iPhone que en el ordenador.
+document.addEventListener('click', e => {
+  const s = e.target.closest && e.target.closest('summary');
+  if(!s || !s.parentElement || s.parentElement.tagName !== 'DETAILS') return;
+  const d = s.parentElement, antes = d.open;
+  requestAnimationFrame(() => { if(d.open !== antes) animarCambio(d); });
+});
+function animarCambio(d){
+  if(sinMovimiento || typeof d.animate !== 'function') return;
+  const chev = d.querySelector(':scope > summary > .chev');
+  if(chev) chev.animate(
+    [{transform: d.open ? 'rotate(0deg)' : 'rotate(90deg)'}, {transform: d.open ? 'rotate(90deg)' : 'rotate(0deg)'}],
+    {duration:180, easing:'ease'});
+  if(d.open){
+    const c = d.querySelector(':scope > summary + *');
+    if(c) c.animate([{opacity:0, transform:'translateY(-3px)'}, {opacity:1, transform:'none'}], {duration:180, easing:'ease-out'});
+  }
+}
 
 /* ======================= INICIO ======================= */
 fechaAhora = ultima().fecha;
