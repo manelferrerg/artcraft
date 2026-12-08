@@ -232,7 +232,7 @@ async function leerNoticias() {
     try {
       r = await pedir(`https://news.google.com/rss/search?q=${encodeURIComponent(q + ` when:${DIAS_NOTICIAS}d`)}&${idioma}`, { tipo: 'texto', intentos: 2 });
     } catch (e) { continue; }
-    if (!r.datos) continue;
+    if (!r.datos || !/<rss[\s>]/.test(r.datos)) continue;  // una página de aviso no cuenta como «sin noticias»
     leidas++;
     for (const it of r.datos.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
       const campo = n => { const m = it[1].match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)<\\/${n}>`)); return m ? entidades(m[1]) : ''; };
