@@ -653,8 +653,8 @@ const LEGAL = `<p>A 6 de diciembre no hay constancia de que Adobe haya emprendid
 const METODO = `<ul class="lista">
   <li><b>Cifras «según el proyecto»:</b> salen de la hoja de ruta (ROADMAP.md) de cada repositorio de storytold en GitHub. Algunas no se revisan desde octubre; por eso cada ficha dice cuándo se revisó la suya.</li>
   <li><b>Semáforos:</b> el de DesignCraft es de la auditoría del 6 de diciembre, contrastada con las incidencias y los arreglos de GitHub. Los de VectorCraft, PhotoCraft y PdfCraft salen de una primera lectura de su documentación (etiqueta DOC).</li>
-  <li><b>Botón «Actualizar»</b> (cuando el robot esté instalado): lanza un robot en tu repositorio de GitHub que vuelve a leer los repositorios, la web de ArtCraft y las noticias, y guarda una foto con fecha. Al llegar, «Novedades» la compara con lo que tenías en pantalla.</li>
-  <li><b>Lo que el robot no hace:</b> leer Discord ni juzgar. Puede pasar un requisito a ámbar cuando se cierra su incidencia y se integra el arreglo, pero nunca a verde: el verde exige una auditoría o una prueba real.</li>
+  <li><b>Botón «Actualizar»</b>: lanza un robot en tu repositorio de GitHub que vuelve a leer los repositorios, la web de ArtCraft y las noticias, y guarda una foto con fecha. Al llegar, «Novedades» la compara con lo que tenías en pantalla.</li>
+  <li><b>Lo que el robot no hace:</b> leer Discord ni juzgar. Copia los semáforos y los veredictos de la última auditoría: solo una auditoría o una prueba real los cambia. Si no puede leer un dato, mantiene el anterior y lo dice en el resumen.</li>
   <li><b>Auditoría completa:</b> en tu proyecto de Claude, escribe «Actualiza la auditoría de DesignCraft».</li>
 </ul>`;
 
@@ -827,7 +827,7 @@ function panelNovedades(ahora, base){
       }).join('')}</ul>` : '';
   const ia = ahora.resumenIA
     ? `<div class="ia"><div class="ia-kicker mono">RESUMEN AUTOMÁTICO · SIN VERIFICAR</div><p>${esc(ahora.resumenIA)}</p></div>`
-    : `<div class="ia"><div class="ia-kicker mono">RESUMEN AUTOMÁTICO</div><p>Cuando el robot esté instalado, aquí aparecerá un resumen de los cambios y de las noticias escrito con IA, marcado como «sin verificar».</p></div>`;
+    : `<div class="ia"><div class="ia-kicker mono">RESUMEN AUTOMÁTICO</div><p>Esta foto es de una auditoría: su conclusión está arriba. Las fotos del robot traen aquí un resumen automático de lo que ha cambiado.</p></div>`;
   return `<details class="panel" id="panel-novedades" open>
     <summary><span class="ico-nov" aria-hidden="true">↻</span><span>Novedades</span><span class="rango mono">${base ? fmtFecha(base.fecha) + ' → ' : ''}${fmtFecha(ahora.fecha)}</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="cuerpo">
@@ -1061,15 +1061,60 @@ async function cargarRemoto(trasActualizar){
   renderEstadoDatos();
   return false;
 }
-let temporizador = null, finEspera = 0;
+/* Estado del robot en GitHub. Se consulta al abrir la página y, mientras se espera una
+   actualización, una vez por minuto. Si el robot no existe o falla, la página lo dice. */
+let robot = {estado:'desconocido', run:null};
+const RESULTADOS = {failure:'falló', timed_out:'se quedó sin tiempo', cancelled:'se canceló', startup_failure:'no pudo arrancar', action_required:'espera tu aprobación en GitHub'};
+async function consultarRobot(){
+  const repo = detectarRepo();
+  if(!repo) return robot;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${repo.owner}/${repo.repo}/actions/workflows/actualizar.yml/runs?per_page=1`, {cache:'no-store'});
+    if(r.status === 404) robot = {estado:'falta', run:null};
+    else if(r.ok){
+      const j = await r.json();
+      const x = j && Array.isArray(j.workflow_runs) ? j.workflow_runs[0] : null;
+      robot = {estado:'listo', run: x ? {estado:x.status, resultado:x.conclusion, creado:x.created_at, url:x.html_url} : null};
+    }
+  } catch(e){}
+  return robot;
+}
+const haFallado = x => !!(x && x.estado === 'completed' && x.resultado && x.resultado !== 'success' && x.resultado !== 'skipped');
+function avisoFallo(x){
+  const que = RESULTADOS[x.resultado] || 'falló';
+  const url = /^https:\/\/github\.com\//.test(x.url || '') ? x.url : null;
+  return `La actualización del ${fmtFecha(x.creado)} ${que}.${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Abre el informe en GitHub</a> para ver qué pasó.` : ''} Sigues viendo los datos anteriores.`;
+}
+/* La espera se guarda en el aparato: si el iPhone recarga la página al volver de GitHub, sigue esperando. */
+const CLAVE_ESPERA = 'artcraft.espera';
+let temporizador = null, espera = null, vueltas = 0;
+function guardarEspera(){ try { espera ? localStorage.setItem(CLAVE_ESPERA, JSON.stringify(espera)) : localStorage.removeItem(CLAVE_ESPERA); } catch(e){} }
+function leerEspera(){
+  try { const e = JSON.parse(localStorage.getItem(CLAVE_ESPERA) || 'null'); return e && e.hasta > Date.now() ? e : null; } catch(e){ return null; }
+}
+function empezarEspera(e){
+  espera = e; vueltas = 0; guardarEspera();
+  if(temporizador) clearInterval(temporizador);
+  temporizador = setInterval(comprobarEspera, 30000);
+}
+function terminarEspera(){
+  if(temporizador) clearInterval(temporizador);
+  temporizador = null; espera = null; guardarEspera();
+}
 async function comprobarEspera(){
-  if(document.hidden) return;
-  if(Date.now() > finEspera){
-    clearInterval(temporizador); temporizador = null;
+  if(document.hidden || !espera) return;
+  if(Date.now() > espera.hasta){
+    terminarEspera();
     mostrarAviso('Todavía no han llegado datos nuevos. Si en GitHub el robot ya ha terminado, recarga la página.');
     return;
   }
-  if(await cargarRemoto(true)){ clearInterval(temporizador); temporizador = null; }
+  if(await cargarRemoto(true)){ terminarEspera(); return; }
+  if(vueltas++ % 2) return;
+  const x = (await consultarRobot()).run;
+  if(espera && haFallado(x) && Date.parse(x.creado) >= espera.desde - 60000){
+    terminarEspera();
+    mostrarAviso(avisoFallo(x));
+  }
 }
 document.getElementById('btn-actualizar').addEventListener('click', () => {
   const repo = detectarRepo();
@@ -1077,11 +1122,14 @@ document.getElementById('btn-actualizar').addEventListener('click', () => {
     mostrarAviso('El botón funcionará cuando la página esté publicada en GitHub con el robot instalado. Ahora ves los datos de la auditoría del 6 dic 2026, que van incluidos en la propia página.');
     return;
   }
+  if(robot.estado === 'falta'){
+    mostrarAviso('El robot no está instalado en tu repositorio de GitHub: falta el archivo <b>.github/workflows/actualizar.yml</b>. Sigues viendo los últimos datos guardados.');
+    consultarRobot();
+    return;
+  }
   window.open(`https://github.com/${repo.owner}/${repo.repo}/actions/workflows/actualizar.yml`, '_blank', 'noopener');
-  mostrarAviso('En GitHub, toca <b>Run workflow</b> y vuelve aquí. Los datos nuevos aparecerán solos en unos 3 a 5 minutos, sin cerrar esta página.');
-  finEspera = Date.now() + 12 * 60 * 1000;
-  if(temporizador) clearInterval(temporizador);
-  temporizador = setInterval(comprobarEspera, 30000);
+  mostrarAviso('En GitHub, toca <b>Run workflow</b> y vuelve aquí. Los datos nuevos aparecerán solos en unos 3 a 5 minutos.');
+  empezarEspera({desde: Date.now(), hasta: Date.now() + 12 * 60 * 1000, antes: fechaAhora});
 });
 document.addEventListener('visibilitychange', () => { if(!document.hidden && temporizador) comprobarEspera(); });
 /* ======================= BOTONES Y EFECTOS ======================= */
@@ -1145,7 +1193,25 @@ if(location.hash){
   const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if(el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView(); }
 }
-cargarRemoto(false);
+(async () => {
+  await cargarRemoto(false);
+  const e = leerEspera();
+  if(e && ultima().fecha > e.antes){
+    // Los datos llegaron mientras la página estaba cerrada.
+    try { localStorage.removeItem(CLAVE_ESPERA); } catch(x){}
+    if(porFecha(e.antes)){ fechaBase = e.antes; renderTodo(); }
+    mostrarAviso(`Han llegado datos nuevos del ${fmtFecha(ultima().fecha)}. En «Novedades» ves qué ha cambiado respecto a lo que tenías en pantalla.`, 'ok');
+    return;
+  }
+  if(e){
+    mostrarAviso('Esperando los datos del robot. Aparecerán solos en unos minutos.');
+    empezarEspera(e);
+    comprobarEspera();
+    return;
+  }
+  const x = (await consultarRobot()).run;
+  if(haFallado(x)) mostrarAviso(avisoFallo(x));
+})();
 })();
 </script>
 </body>
