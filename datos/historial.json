@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "actualizado": "2026-12-08T05:54:11Z",
+ "actualizado": "2026-12-08T05:57:14Z",
  "historial": [
   {
    "fecha": "2026-12-08T05:54:11Z",
@@ -348,6 +348,353 @@
    },
    "noticias": [],
    "resumenIA": "Versiones nuevas: VectorCraft 0.25.3, PhotoCraft 0.24.3, FilmCraft 0.21.1, TextureCraft 0.7.2 y MaterialCraft 0.5.0. Ninguna app cambia de fase ni de porcentaje. DesignCraft suma 286 commits en la última semana."
+  },
+  {
+   "fecha": "2026-12-08T05:57:14Z",
+   "origen": "robot",
+   "suite": {
+    "appsWeb": 17,
+    "lanzador": "0.20.7",
+    "repos": [
+     "anicraft",
+     "anicraft-corpus",
+     "artcraft",
+     "artcraft-services",
+     "artcraftx",
+     "autocraft",
+     "cadcraft",
+     "cadcraft-corpus",
+     "craft-ai-integrations",
+     "craft-anything",
+     "craft-arc-runner",
+     "craft-common-actions",
+     "craft-contrib",
+     "craft-extensions",
+     "craft-font-index",
+     "craft-fonts",
+     "craft-i18n",
+     "craft-launcher",
+     "craft-launcher-assets",
+     "craft-libs",
+     "craft-pr-review-tool",
+     "craft-repo-status-app",
+     "craft-skills",
+     "craft-wiki",
+     "crafthub",
+     "deckcraft",
+     "designcraft",
+     "effectcraft",
+     "effectcraft-corpus",
+     "figcraft",
+     "filmcraft",
+     "gridcraft",
+     "lightcraft",
+     "loopcraft",
+     "materialcraft",
+     "materialcraft-assets",
+     "pdfcraft",
+     "photocraft",
+     "photocraft-corpus",
+     "soundcraft",
+     "stencilcraft",
+     "texturecraft",
+     "texturecraft-assets",
+     "tokencraft",
+     "vectorcraft",
+     "wordcraft"
+    ]
+   },
+   "apps": {
+    "designcraft": {
+     "auditado": true,
+     "reqFuente": "auditoria",
+     "reqRevisado": "2026-12-06",
+     "veredicto": {
+      "nivel": "no",
+      "texto": "No sirve para imprenta"
+     },
+     "req": {
+      "pdfx": {
+       "estado": "parcial",
+       "nota": "Exporta ambos con el perfil FOGRA39 integrado. No se ha validado con un verificador certificado y los metadatos fallan en el Preflight de Acrobat (#1207)."
+      },
+      "fogra": {
+       "estado": "no",
+       "nota": "Siempre escribe «Custom» (#1475) e ignora el perfil CMYK de trabajo (#1206)."
+      },
+      "cmyk": {
+       "estado": "no",
+       "nota": "El propósito de interpretación y la compensación de punto negro no tienen efecto (#2570). Las sombras y otros efectos salen en RGB en el PDF/X-4 (#2917)."
+      },
+      "sobre": {
+       "estado": "si",
+       "nota": "El PDF ya la escribe en rellenos, trazos, texto y negro al 100 %, pero falta comprobarla en imprenta. La incidencia #1477 sigue abierta."
+      },
+      "sangrado": {
+       "estado": "si",
+       "nota": "Marcas de corte, sangrado y separaciones. Desde el 4 de diciembre, la verificación previa avisa si se supera el límite de tinta total."
+      },
+      "pantone": {
+       "estado": "no",
+       "nota": "No trae bibliotecas de color (.acb), solo carga muestras .ase. Las tintas planas definidas en Lab pasan a RGB (#2761)."
+      },
+      "graficos": {
+       "estado": "parcial",
+       "nota": "Los TIFF en CMYK salen bien. Los .ai enlazados y los EPS sin previsualización aparecen en blanco, y el arreglo está pendiente."
+      },
+      "idiomas": {
+       "estado": "parcial",
+       "nota": "Divide palabras en castellano, pero no en catalán, y el corrector ortográfico solo trae inglés. Nadie ha pedido el catalán en GitHub."
+      },
+      "composicion": {
+       "estado": "no",
+       "nota": "No se compara con InDesign. Al abrir un IDML, pueden cambiar los saltos de línea y el número de páginas."
+      },
+      "imprenta": {
+       "estado": "no",
+       "nota": "El proyecto la deja para la beta, junto con PDF/X-3 y los ajustes preestablecidos (de 65 a 110 h)."
+      },
+      "mac": {
+       "estado": "nd",
+       "nota": "Versión universal que pide macOS 11 o superior. El fallo de Metal solo afecta a macOS 15 con gráficas Intel antiguas."
+      }
+     },
+     "senales": {},
+     "version": "0.22.0",
+     "fechaVersion": "2026-11-28",
+     "fase": "pre-alfa",
+     "pct": 47,
+     "pctRevisado": "2026-10-11",
+     "incAbiertas": 1029,
+     "incCerradas": 613,
+     "commits7d": 286,
+     "claves": {
+      "pr241": {
+       "texto": "Arreglo del bloqueo de la alfa (PR #241)",
+       "estado": "sin integrar"
+      }
+     }
+    },
+    "vectorcraft": {
+     "reqFuente": "doc",
+     "reqRevisado": "2026-12-06",
+     "veredicto": {
+      "nivel": "parcial",
+      "texto": "Solo para pruebas"
+     },
+     "req": {
+      "ai_abrir": {
+       "estado": "parcial",
+       "nota": "Abre los .ai compatibles con PDF y lee sus datos de edición, pero el propio proyecto reconoce que el intercambio de .ai con archivos reales aún no es fiable."
+      },
+      "ai_guardar": {
+       "estado": "parcial",
+       "nota": "Guarda .ai compatible con PDF, aunque solo conserva los efectos vivos en objetos sencillos."
+      },
+      "pdfx": {
+       "estado": "parcial",
+       "nota": "Exporta PDF/X-1a, X-3 y X-4 con marcas, sangrado y perfil ICC, y tiene un panel de comprobación previa (fuentes, enlaces y resolución). No consta ninguna validación certificada ni prueba en imprenta."
+      },
+      "pantone": {
+       "estado": "no",
+       "nota": "No aparecen bibliotecas Pantone en su documentación. Sí conserva las tintas planas que traen tus .ai, EPS y PDF."
+      },
+      "psd": {
+       "estado": "nd",
+       "nota": "Exporta PSD por capas, pero no consta que Photoshop 2020 los abra sin problemas."
+      },
+      "mac": {
+       "estado": "nd",
+       "nota": "Versión universal (Intel y Apple silicon), firmada y notarizada."
+      },
+      "cmyk": {
+       "estado": "si",
+       "nota": "Documentos en CMYK, vista previa de separaciones e impresión por separaciones."
+      },
+      "sobre": {
+       "estado": "si",
+       "nota": "Conserva la sobreimpresión al abrir y exportar PDF y .ai, y hace reventados (Trap)."
+      },
+      "idiomas": {
+       "estado": "si",
+       "nota": "La interfaz está en castellano y en catalán."
+      }
+     },
+     "senales": {},
+     "version": "0.25.3",
+     "fechaVersion": "2026-12-07",
+     "fase": "alfa",
+     "pct": 67,
+     "pctRevisado": "2026-10-10",
+     "incAbiertas": 1148,
+     "incCerradas": 1631,
+     "commits7d": 2965
+    },
+    "photocraft": {
+     "reqFuente": "doc",
+     "reqRevisado": "2026-12-06",
+     "veredicto": {
+      "nivel": "no",
+      "texto": "No sirve para entregar PSD"
+     },
+     "req": {
+      "psd_guardar": {
+       "estado": "no",
+       "nota": "El propio proyecto reconoce que Photoshop aún no acepta de forma fiable los PSD que escribe (#1281, #2469)."
+      },
+      "rendimiento": {
+       "estado": "parcial",
+       "nota": "Incumplía 22 de sus 25 objetivos de rendimiento (13 oct). En pruebas abre PSD de 2 GB y PSB de 4,4 GB."
+      },
+      "pantone": {
+       "estado": "nd",
+       "nota": "No aparece en su documentación."
+      },
+      "mac": {
+       "estado": "nd",
+       "nota": "Versión universal (Intel y Apple silicon), firmada y notarizada."
+      },
+      "psd_abrir": {
+       "estado": "si",
+       "nota": "Abre PSD y PSB con capas, estilos y texto editable. Al reabrirlos y guardarlos, 307 de 309 archivos de prueba se ven igual."
+      },
+      "cmyk": {
+       "estado": "si",
+       "nota": "Asigna y convierte perfiles ICC con los cuatro propósitos de interpretación y compensación de punto negro."
+      },
+      "prueba": {
+       "estado": "si",
+       "nota": "Prueba en pantalla y aviso de gama."
+      },
+      "tiff": {
+       "estado": "si",
+       "nota": "TIFF con capas y canales de tinta plana; PDF con las tintas planas como separaciones."
+      }
+     },
+     "senales": {},
+     "version": "0.24.3",
+     "fechaVersion": "2026-12-07",
+     "fase": "alfa",
+     "pct": 45,
+     "pctRevisado": "2026-10-17",
+     "incAbiertas": 4968,
+     "incCerradas": 6137,
+     "commits7d": 3001
+    },
+    "pdfcraft": {
+     "reqFuente": "doc",
+     "reqRevisado": "2026-12-06",
+     "veredicto": {
+      "nivel": "no",
+      "texto": "No sirve para preimpresión"
+     },
+     "req": {
+      "preflight": {
+       "estado": "no",
+       "nota": "No tiene comprobación previa: ni perfiles, ni correcciones, ni informes."
+      },
+      "pdfx": {
+       "estado": "no",
+       "nota": "Solo lee PDF/X: no los verifica ni los crea."
+      },
+      "produccion": {
+       "estado": "no",
+       "nota": "No tiene vista previa de salida, separaciones ni control de tinta total. El proyecto lo estima en 25–45 h."
+      },
+      "texto": {
+       "estado": "parcial",
+       "nota": "Puede corregir texto, pero el propio proyecto lo considera poco fiable."
+      },
+      "fidelidad": {
+       "estado": "nd",
+       "nota": "Dibuja las páginas con una biblioteca ajena mientras termina su propio motor, y no se ha comparado con Acrobat."
+      },
+      "mac": {
+       "estado": "nd",
+       "nota": "Versión universal (Intel y Apple silicon), firmada y notarizada."
+      },
+      "organizar": {
+       "estado": "si",
+       "nota": "Organiza, combina y divide páginas."
+      },
+      "comentarios": {
+       "estado": "si",
+       "nota": "Casi todos los tipos de comentario, útiles para pruebas con clientes."
+      }
+     },
+     "senales": {},
+     "version": "0.23.2",
+     "fechaVersion": "2026-12-02",
+     "fase": "alfa",
+     "pct": 50,
+     "pctRevisado": "2026-11-04",
+     "incAbiertas": 2689,
+     "incCerradas": 1751,
+     "commits7d": 204
+    },
+    "lightcraft": {
+     "version": "0.22.0",
+     "fechaVersion": "2026-11-28",
+     "fase": "alfa",
+     "pct": 62,
+     "pctRevisado": "2026-11-15",
+     "incAbiertas": 1088,
+     "incCerradas": 1037,
+     "commits7d": 247
+    },
+    "filmcraft": {
+     "version": "0.21.1",
+     "fechaVersion": "2026-12-07",
+     "fase": "alfa",
+     "pct": 56,
+     "pctRevisado": "2026-11-15",
+     "incAbiertas": 1535,
+     "incCerradas": 1020,
+     "commits7d": 813
+    },
+    "effectcraft": {
+     "version": "0.26.0",
+     "fechaVersion": "2026-11-29",
+     "fase": "alfa",
+     "pct": 45,
+     "pctRevisado": "2026-11-15",
+     "incAbiertas": 1030,
+     "incCerradas": 1084,
+     "commits7d": 480
+    },
+    "anicraft": {
+     "version": "0.3.0",
+     "fechaVersion": "2026-11-28",
+     "fase": "alfa",
+     "faseTexto": "alfa temprana",
+     "pct": null,
+     "incAbiertas": 172,
+     "incCerradas": 192,
+     "commits7d": 26
+    },
+    "texturecraft": {
+     "version": "0.7.2",
+     "fechaVersion": "2026-12-08",
+     "fase": "alfa",
+     "pct": 68,
+     "pctRevisado": "2026-11-25",
+     "incAbiertas": 157,
+     "incCerradas": 211,
+     "commits7d": 373
+    },
+    "materialcraft": {
+     "version": "0.5.0",
+     "fechaVersion": "2026-12-07",
+     "fase": null,
+     "faseTexto": "sin fase declarada",
+     "pct": null,
+     "incAbiertas": 54,
+     "incCerradas": 52,
+     "commits7d": 151
+    }
+   },
+   "noticias": [],
+   "resumenIA": "Ninguna app cambia de fase ni de porcentaje. DesignCraft suma 286 commits en la última semana."
   }
  ]
 }
