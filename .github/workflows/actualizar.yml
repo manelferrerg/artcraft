@@ -2,6 +2,8 @@
 # Se lanza a mano con «Run workflow» (desde la web o la app de GitHub) y, una vez, cada vez que
 # cambia el propio robot. Lee storytold, guarda una foto en datos/historial.json y vuelve a
 # publicar la página, porque GitHub no la publica solo cuando el cambio lo hace un robot.
+# Si se lanza dos veces seguidas, la segunda ejecución espera a que acabe la primera, ve la foto
+# que acaba de guardar y termina en verde sin hacer otra.
 
 name: Actualizar datos de ArtCraft
 
@@ -29,13 +31,38 @@ jobs:
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v5
+        with:
+          # Siempre la versión más reciente, no la del momento en que se lanzó la ejecución.
+          # Así, una ejecución que ha esperado a otra (o que se relanza) ve la foto que la otra
+          # acaba de guardar y no choca con ella al guardar la suya.
+          ref: main
+
+      - name: Comprobar si ya hay una foto reciente
+        id: reciente
+        # Si hay una foto de hace menos de 10 minutos (por ejemplo, porque se ha pulsado dos veces),
+        # no se hace otra: los pasos siguientes se saltan y la ejecución termina en verde.
+        run: |
+          minutos=$(node -e '
+            const d = JSON.parse(require("fs").readFileSync("datos/historial.json", "utf8"));
+            const h = Array.isArray(d) ? d : (d.historial || []);
+            const t = h.reduce((m, x) => { const n = Date.parse(x && x.fecha); return isNaN(n) ? m : Math.max(m, n); }, -Infinity);
+            console.log(isFinite(t) ? Math.floor((Date.now() - t) / 60000) : 99999);
+          ' 2>/dev/null || echo 99999)
+          if [ "$minutos" -lt 10 ]; then
+            echo "Ya hay una foto de hace $minutos min. No hace falta otra."
+            echo "saltar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Se hace una foto nueva."
+          fi
 
       - name: Leer storytold y hacer la foto
+        if: steps.reciente.outputs.saltar != 'true'
         run: node robot/actualizar.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Guardar la foto en el repositorio
+        if: steps.reciente.outputs.saltar != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -53,6 +80,7 @@ jobs:
           exit 1
 
       - name: Volver a publicar la página (si GitHub no lo hace solo)
+        if: steps.reciente.outputs.saltar != 'true'
         # A veces GitHub publica solo el cambio del robot y a veces no. Si ya lo está publicando,
         # no se pide otra publicación: dos a la vez hacen que GitHub cancele una y marque una cruz roja.
         env:
