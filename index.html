@@ -241,6 +241,13 @@ pre.licencia{white-space:pre-wrap;font:11px/1.5 var(--mono);color:var(--tx2);bac
   .app-cuerpo{padding:4px 20px 12px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* ---------- sello de la auditoría: la única fecha de la página ---------- */
+.sello{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;margin:0 0 14px;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--azul);border-radius:10px}
+.sello .k{font-size:10.5px;letter-spacing:.12em;color:var(--tx3)}
+.sello .f{font-size:16px;font-weight:650;color:var(--tx)}
+.sello .r{font-size:12.5px;color:var(--tx2)}
+.notas{margin:2px 0 0}
+.nov-sub{margin:16px 0 0;font-size:13px;font-weight:650}
 </style>
 </head>
 <body>
@@ -250,9 +257,8 @@ pre.licencia{white-space:pre-wrap;font:11px/1.5 var(--mono);color:var(--tx2);bac
     <div class="kicker mono">SEGUIMIENTO · ARTCRAFT ↔ ADOBE · IMPRENTA</div>
     <h1>ArtCraft frente a Adobe</h1>
     <p class="entradilla">Las diez apps de ArtCraft</p>
-    <div class="estado-datos mono" id="estado-datos"></div>
+    <div class="sello" id="sello"><span class="k mono">AUDITORÍA</span><span class="f mono">cargando…</span></div>
     <div class="acciones">
-      <button type="button" class="btn primario" id="btn-actualizar"><span aria-hidden="true">↻</span> Actualizar</button>
       <button type="button" class="btn" id="btn-desplegar" aria-pressed="false" title="Abre todas las fichas">Desplegar</button>
       <button type="button" class="btn" id="btn-plegar" aria-pressed="false" title="Cierra todas las fichas">Plegar</button>
     </div>
@@ -275,8 +281,6 @@ const ICONOS = {"designcraft": "data:image/webp;base64,UklGRgwQAABXRUJQVlA4WAoAA
 /* ======================= AYUDAS ======================= */
 const GH = 'https://github.com/storytold/';
 const ln = (href, txt) => `<a href="${href}" target="_blank" rel="noopener">${txt}</a>`;
-const iss = (repo, n) => ln(`${GH}${repo}/issues/${n}`, `#${n}`);
-const pr = (repo, n) => ln(`${GH}${repo}/pull/${n}`, `PR #${n}`);
 
 const GRUPOS = [
   {id:'imprenta',  num:'02/', titulo:'Imprenta',            nota:'tu trabajo diario',  color:'var(--cian)'},
@@ -293,8 +297,10 @@ const ESTADOS = {
 };
 const fuentesBasicas = (repo, extra) => [[GH+repo,'Repositorio'],[GH+repo+'/blob/main/ROADMAP.md','Hoja de ruta (ROADMAP.md)']].concat(extra||[]);
 
-/* ======================= FICHAS: contenido fijo de cada app ======================= */
-const FICHAS = [
+/* ======================= APPS: lo que no cambia =======================
+   Nombre, programa que imita, requisitos y señales de «a punto». Todo lo demás
+   (versiones, fases, semáforos y textos) lo escribe la auditoría en datos/auditoria.json. */
+const APPS = [
 {
   id:'designcraft', grupo:'imprenta', nombre:'DesignCraft', imita:'InDesign', repo:'designcraft',
   requisitos:[
@@ -310,54 +316,6 @@ const FICHAS = [
     {id:'imprenta',    nombre:'Prueba real en imprenta'},
     {id:'mac',         nombre:'Funciona en tu Mac Intel con Monterey'}
   ],
-  distancia:'Alfa: 5–7 h, a falta de un arreglo · Beta: ~28 puntos y 420–750 h',
-  bloqueo: d => {
-    const k = d && d.claves && d.claves.pr241;
-    const ok = k && k.estado === 'integrado';
-    return `<div class="callout ${ok?'ok':''}"><b>Bloqueo de la alfa: ${ok?'resuelto':'sigue sin resolver'}.</b> El marco de texto principal crea páginas que no se pueden borrar. Su incidencia (${iss('designcraft',165)}) figura cerrada desde el 17 de octubre, pero el arreglo (${pr('designcraft',241)}) ${ok?'ya está integrado.':'sigue sin integrar y pendiente de una decisión, igual que otro relacionado ('+pr('designcraft',459)+').'}</div>`;
-  },
-  problemas:`<h4>Problemas conocidos que afectan a la maquetación <span class="mono tenue">· lista del 28 nov, ${iss('designcraft',3292)}</span></h4>
-    <ul class="lista">
-      <li>Va lenta en documentos grandes o con muchas imágenes; la 0.21.1 lo mejoró en parte.</li>
-      <li>Al imprimir directamente, no respeta el tamaño de papel.</li>
-      <li>En macOS no aparecen las fuentes de Adobe Fonts ni las instaladas desde el lanzador de ArtCraft. El arreglo está pendiente de integrar.</li>
-      <li>Algunos documentos guardados no se pueden volver a abrir (error «no such item»). Está corregido solo en parte.</li>
-      <li>Fallan las viñetas y las listas numeradas, y falta la opción de redefinir un estilo.</li>
-      <li>Los objetos anclados dentro de celdas de tabla no se dibujan.</li>
-      <li>No abre libros, bibliotecas ni fragmentos de InDesign (.indb, .indl, .idms).</li>
-    </ul>`,
-  hace:[
-    'Exporta PDF/X-1a y PDF/X-4 con el perfil FOGRA39 integrado.',
-    'Abre y guarda IDML, y abre INDD convirtiéndolo antes por dentro.',
-    'Divide palabras en castellano.'
-  ],
-  compat:`<p>Abre y guarda IDML, pero no se ha medido con ningún archivo real. El INDD solo lo abre, convirtiéndolo antes por dentro. Hay 193 incidencias abiertas que mencionan el IDML.</p>
-    <div class="tabla-env"><table>
-      <thead><tr><th>Formato</th><th>Abrir</th><th>Guardar</th><th>Estado</th></tr></thead>
-      <tbody>
-        <tr><td>IDML</td><td><span class="mini si">SÍ</span></td><td><span class="mini si">SÍ</span></td><td>235 pruebas automáticas, todas con archivos creados para la ocasión. La prueba con archivos reales está pendiente y calculan que llevará de 60 a 100 h.</td></tr>
-        <tr><td>INDD / INDT</td><td><span class="mini parcial">CONVERTIDO</span></td><td><span class="mini no">NO</span></td><td>El conversor (${ln(GH+'indd-utils','indd-utils')}) reproduce el 96,9 % de los valores en unos 650 pares de archivos, pero nadie ha medido lo que DesignCraft dibuja después. Fallan los .inddc de la nube de Adobe (${iss('designcraft',3289)}) y el texto en trayecto (${iss('designcraft',3522)}).</td></tr>
-      </tbody>
-    </table></div>
-    <h4>Al devolver el archivo a InDesign (exportar IDML)</h4>
-    <ul class="lista">
-      <li>El 2 de diciembre se corrigió el cierre de InDesign 2026 al abrir un IDML con cambios sobre la página maestra (${iss('designcraft',2896)}). Sigue abierto otro fallo: si se borra uno de esos cambios, InDesign puede descartar todos los demás de esa página (${iss('designcraft',3533)}).</li>
-      <li>Los matices de color se guardan con un nombre que InDesign no reconoce, y por eso los muestra al 100 % (${iss('designcraft',3244)}).</li>
-      <li>Se pierden el recorte de los PDF colocados y los ajustes de la sombra paralela, y los trazos discontinuos cambian (${iss('designcraft',3316)}).</li>
-    </ul>
-    <h4>Al abrir un IDML</h4>
-    <ul class="lista">
-      <li>No se conservan las sombras interiores, los resplandores, el bisel ni el satinado (${iss('designcraft',3760)}).</li>
-      <li>También se pierden los trazos discontinuos, las variables de texto personalizadas, los estilos de los objetos anclados y la sangría de la última línea. La mayoría de estos arreglos están escritos y pendientes de integrar.</li>
-      <li>Las líneas no se cortan igual que en InDesign, así que el texto puede quedar en otras líneas y cambiar el número de páginas.</li>
-    </ul>
-    <div class="callout azul"><b>Con tu InDesign 2020:</b> DesignCraft genera el IDML pensando en InDesign 2026, y no se ha comprobado que InDesign 2020 lo abra sin perder nada. Para saberlo, haz esta prueba de 15 minutos:
-      <ol class="lista">
-        <li>En InDesign 2020, exporta a IDML un trabajo real con estilos, páginas maestras, tablas e imágenes enlazadas.</li>
-        <li>Ábrelo en DesignCraft y vuelve a exportarlo como IDML.</li>
-        <li>Ábrelo en InDesign 2020 y compara estilos, maestras, tablas, fuentes, vínculos y número de páginas.</li>
-      </ol>
-    </div>`,
   senales:[
     {id:'beta',     t:'El proyecto declara la beta.'},
     {id:'pdfx',     t:'El PDF/X supera una validación certificada y se publica una prueba hecha en imprenta.'},
@@ -370,8 +328,7 @@ const FICHAS = [
   fuentes: fuentesBasicas('designcraft', [
     [GH+'designcraft/blob/main/docs/roadmap.md','Fases alfa y beta'],
     [GH+'designcraft/blob/main/docs/gaps.md','Carencias frente a InDesign'],
-    [GH+'designcraft/blob/main/docs/file-format-parity.md','Compatibilidad de formatos'],
-    [GH+'designcraft/issues/3292','Problemas conocidos (28 nov)']
+    [GH+'designcraft/blob/main/docs/file-format-parity.md','Compatibilidad de formatos']
   ])
 },
 {
@@ -387,18 +344,6 @@ const FICHAS = [
     {id:'sobre',      nombre:'Sobreimpresión y reventado'},
     {id:'idiomas',    nombre:'Interfaz en castellano y catalán'}
   ],
-  distancia:'Beta: ~8 puntos y 170–270 h, con intercambio fiable de .ai',
-  hace:[
-    'Dibujo y trazados, Buscatrazos, Generador de formas, apariencia, transparencia y texto con estilos y enlazado.',
-    'Abre documentos de Affinity.'
-  ],
-  compat:`<ul class="lista">
-      <li><b>.ai:</b> abre los compatibles con PDF y lee sus datos de edición. Guarda .ai compatible con PDF, con los efectos vivos solo en objetos sencillos. El propio proyecto reconoce que el intercambio con archivos reales aún no es fiable.</li>
-      <li><b>EPS:</b> abre y guarda, con su propio intérprete de PostScript.</li>
-      <li><b>PDF:</b> abre, coloca y guarda, incluidos PDF/X-1a, X-3 y X-4.</li>
-      <li><b>PSD:</b> exporta por capas, y abre PSD y PSB con sus capas.</li>
-    </ul>
-    <p class="tenue">Nada de esto se ha probado con tus archivos de Illustrator 2020.</p>`,
   senales:[
     {id:'beta', t:'El proyecto declara la beta.'},
     {id:'ai',   t:'Intercambio de .ai fiable con archivos reales.'},
@@ -422,20 +367,9 @@ const FICHAS = [
     {id:'prueba',      nombre:'Prueba en pantalla y aviso de gama'},
     {id:'tiff',        nombre:'TIFF y tintas planas'}
   ],
-  distancia:'Beta: ~30 puntos y 1100–1800 h, con PSD fiable',
-  hace:[
-    'Capas, máscaras, capas de ajuste, estilos, objetos inteligentes y texto editable.',
-    'Documentos RGB, CMYK, escala de grises y Lab a 8, 16 y 32 bits.'
-  ],
-  compat:`<ul class="lista">
-      <li><b>PSD y PSB:</b> los abre con capas, estilos y texto editable. También los guarda, pero Photoshop no siempre los acepta (${iss('photocraft',2469)}).</li>
-      <li><b>TIFF:</b> lee y escribe con capas y canales de tinta plana.</li>
-      <li><b>PDF:</b> escribe las tintas planas como separaciones.</li>
-    </ul>
-    <p class="tenue">Nada de esto se ha probado con tus archivos de Photoshop 2020.</p>`,
   senales:[
     {id:'beta', t:'El proyecto declara la beta.'},
-    {id:'psd',  t:`Photoshop abre sus PSD sin errores (${iss('photocraft',2469)} cerrada y con el arreglo integrado).`},
+    {id:'psd',  t:'Photoshop abre sus PSD sin errores, sin incidencias abiertas sobre ello.'},
     {id:'rend', t:'Cumple sus objetivos de rendimiento.'}
   ],
   fuentes: fuentesBasicas('photocraft', [
@@ -455,16 +389,6 @@ const FICHAS = [
     {id:'organizar',   nombre:'Organizar, combinar y dividir páginas'},
     {id:'comentarios', nombre:'Comentarios para pruebas'}
   ],
-  distancia:'Beta: ~25 puntos y 400–700 h · Preflight y PDF/X: 65–115 h',
-  hace:[
-    'Formularios, contraseñas, tachado de datos confidenciales y firmas básicas.',
-    'Imprime desde la app de escritorio.'
-  ],
-  compat:`<ul class="lista">
-      <li><b>PDF/X:</b> solo los lee.</li>
-      <li><b>PDF/A:</b> los verifica y los convierte en parte.</li>
-      <li><b>Perfiles de comprobación previa de Acrobat (.kfp):</b> no los usa.</li>
-    </ul>`,
   senales:[
     {id:'preflight',  t:'Tiene comprobación previa y verifica PDF/X.'},
     {id:'produccion', t:'Añade vista previa de salida y separaciones.'},
@@ -477,168 +401,40 @@ const FICHAS = [
 },
 {
   id:'lightcraft', grupo:'apoyo', nombre:'LightCraft', imita:'Lightroom Classic', repo:'lightcraft',
-  distancia:'Beta: ~14 puntos y 340–600 h',
-  retos:[
-    'El color de cada cámara está estimado, no medido.',
-    'Algunos RAW (CR3 poco comunes, HE NEF y ORF comprimido) solo se abren como vista previa.'
-  ],
-  hace:['Biblioteca de fotos y revelado RAW.','Importa catálogos de Lightroom, y lee y escribe XMP con los ajustes de revelado.'],
-  compat:`<ul class="lista"><li><b>Catálogos de Lightroom:</b> los importa.</li><li><b>XMP:</b> los lee y los escribe.</li></ul><p class="tenue">Sin probar con tu biblioteca.</p>`,
   senales:[{id:'beta',t:'El proyecto declara la beta.'},{id:'color',t:'Mide el color de las cámaras en lugar de estimarlo.'}],
   fuentes: fuentesBasicas('lightcraft')
 },
 {
   id:'filmcraft', grupo:'ocasional', nombre:'FilmCraft', imita:'Premiere Pro', repo:'filmcraft',
-  distancia:'Beta: ~19 puntos y 400–700 h, además de abrir .prproj',
-  retos:['No abre proyectos de Premiere (.prproj).','No lee RAW de cámara.'],
-  hace:['Edición de vídeo, color y sonido.','Exporta H.264 MP4 y otros formatos, con aceleración por hardware en el Mac.'],
-  compat:`<ul class="lista"><li><b>.prproj:</b> no. Para pasar secuencias hay que usar XML de Final Cut 7, AAF u OTIO.</li></ul>`,
   senales:[{id:'prproj',t:'Abre proyectos .prproj.'},{id:'beta',t:'El proyecto declara la beta.'}],
   fuentes: fuentesBasicas('filmcraft')
 },
 {
   id:'effectcraft', grupo:'ocasional', nombre:'EffectCraft', imita:'After Effects', repo:'effectcraft',
-  distancia:'Beta: ~30 puntos y 350–620 h',
-  retos:['Su primer commit es del 1 de octubre de 2026, y el propio proyecto aún no lo recomienda para trabajos de clientes.','No admite plugins de After Effects.'],
-  hace:['Gráficos en movimiento y efectos visuales, con 308 efectos.'],
-  compat:`<ul class="lista"><li><b>.aep:</b> la hoja de ruta del 15 de noviembre ya anota importación y exportación, avisando de lo que se pierde, pero su README todavía dice que no admite formatos propietarios. Habrá que comprobarlo.</li></ul>`,
   senales:[{id:'clientes',t:'El proyecto lo recomienda para trabajos de clientes.'},{id:'beta',t:'El proyecto declara la beta.'}],
   fuentes: fuentesBasicas('effectcraft')
 },
 {
   id:'anicraft', grupo:'ocasional', nombre:'AniCraft', imita:'Animate', repo:'anicraft',
-  distancia:'Sin estimación publicada',
-  retos:['No publica porcentaje de preparación ni hoja de ruta.','ActionScript limitado a lo básico de la línea de tiempo, y sin interpolaciones de movimiento desde XFL.'],
-  hace:['Animación vectorial 2D con línea de tiempo, interpolaciones clásicas y biblioteca.','Abre archivos .fla y XFL, importa SVG y exporta PNG y GIF animado.'],
-  compat:`<ul class="lista"><li><b>.fla y XFL:</b> los abre, pero sin interpolaciones de movimiento.</li></ul>`,
   senales:[{id:'pct',t:'Publica su porcentaje de preparación.'},{id:'beta',t:'El proyecto declara la beta.'}],
   fuentes:[[GH+'anicraft','Repositorio'],[GH+'anicraft/blob/main/CHANGELOG.md','Historial de versiones']]
 },
 {
   id:'texturecraft', grupo:'fuera', nombre:'TextureCraft', imita:'Substance 3D Painter', repo:'texturecraft',
-  distancia:'Beta: ~7 puntos para llegar al 75 %, sin horas estimadas',
-  retos:['No abre proyectos de Substance 3D Painter (.spp).','Su README habla de un 93 % del flujo de trabajo diario (1 nov) y su hoja de ruta, de un 68 % de preparación (25 nov): miden cosas distintas.'],
-  hace:['Pintura de texturas 3D: capas, máscaras, materiales inteligentes, horneado y exportación con plantillas.'],
-  compat:`<ul class="lista"><li><b>.spp:</b> no lo abre. Es un objetivo futuro, solo de lectura.</li></ul>`,
   senales:[{id:'spp',t:'Abre proyectos .spp.'},{id:'beta',t:'El proyecto declara la beta.'}],
   fuentes: fuentesBasicas('texturecraft')
 },
 {
   id:'materialcraft', grupo:'fuera', nombre:'MaterialCraft', imita:'Substance 3D Designer', repo:'materialcraft',
-  distancia:'Sin estimación: retiró sus porcentajes anteriores',
-  retos:['No publica porcentaje ni fase.','De 546 casos medidos, 494 coinciden exactamente; la compatibilidad total con .sbs no está demostrada.'],
-  hace:['Materiales procedurales por nodos.','Abre archivos .sbs de Substance 3D Designer.'],
-  compat:`<ul class="lista"><li><b>.sbs:</b> los abre; 494 de 546 casos medidos coinciden exactamente, y no garantiza la ida y vuelta.</li></ul>`,
   senales:[{id:'pct',t:'Vuelve a publicar un porcentaje de preparación.'},{id:'sbs',t:'Garantiza la ida y vuelta de .sbs.'}],
   fuentes: fuentesBasicas('materialcraft')
-}
-];
-
-/* ======================= HISTORIAL: fotos con fecha =======================
-   El robot añadirá fotos nuevas en datos/historial.json con esta misma forma. */
-const HISTORIAL_BASE = [
-{
-  fecha:'2026-10-08', origen:'auditoria', suite:{appsWeb:7},
-  veredicto:'Es legítimo y gratuito, pero no sirve para imprenta: no tiene Pantone ni un PDF/X validado.',
-  apps:{ designcraft:{version:'0.4.0', fase:'pre-alfa', pct:null} }
-},
-{
-  fecha:'2026-11-03', origen:'auditoria', suite:{appsWeb:15},
-  veredicto:'No es fiable para maquetación profesional. Antes de nada, hay que comprobar que arranca en el Mac Intel.',
-  apps:{ designcraft:{version:'0.17.0', fase:'pre-alfa', pct:47} }
-},
-{
-  fecha:'2026-11-28', origen:'auditoria', suite:{},
-  veredicto:'InDesign para producción y DesignCraft solo para pruebas. Exporta PDF/X-1a desde el 20 de octubre, y el fallo de Metal no afecta a Monterey.',
-  apps:{ designcraft:{version:'0.21.1', fase:'pre-alfa', pct:47} }
-},
-{
-  fecha:'2026-12-06', origen:'auditoria', suite:{appsWeb:17, lanzador:'0.20.7'},
-  veredicto:'Para imprenta, sigue con tu Adobe 2020. DesignCraft continúa en pre-alfa, con el mismo 47 % desde octubre, y el arreglo de su bloqueo de la alfa (PR #241) sigue sin integrar. Vuelve a valorarlo cuando el proyecto declare la beta.',
-  apps:{
-    designcraft:{
-      version:'0.22.0', fechaVersion:'2026-11-28', fase:'pre-alfa', pct:47, pctRevisado:'2026-10-11',
-      incAbiertas:1012, incCerradas:600, auditado:true, reqFuente:'auditoria', reqRevisado:'2026-12-06',
-      veredicto:{nivel:'no', texto:'No sirve para imprenta'},
-      claves:{ pr241:{texto:'Arreglo del bloqueo de la alfa (PR #241)', estado:'sin integrar'} },
-      req:{
-        pdfx:{estado:'parcial', nota:'Exporta ambos con el perfil FOGRA39 integrado. No se ha validado con un verificador certificado y los metadatos fallan en el Preflight de Acrobat (#1207).'},
-        fogra:{estado:'no', nota:'Siempre escribe «Custom» (#1475) e ignora el perfil CMYK de trabajo (#1206).'},
-        cmyk:{estado:'no', nota:'El propósito de interpretación y la compensación de punto negro no tienen efecto (#2570). Las sombras y otros efectos salen en RGB en el PDF/X-4 (#2917).'},
-        sobre:{estado:'si', nota:'El PDF ya la escribe en rellenos, trazos, texto y negro al 100 %, pero falta comprobarla en imprenta. La incidencia #1477 sigue abierta.'},
-        sangrado:{estado:'si', nota:'Marcas de corte, sangrado y separaciones. Desde el 4 de diciembre, la verificación previa avisa si se supera el límite de tinta total.'},
-        pantone:{estado:'no', nota:'No trae bibliotecas de color (.acb), solo carga muestras .ase. Las tintas planas definidas en Lab pasan a RGB (#2761).'},
-        graficos:{estado:'parcial', nota:'Los TIFF en CMYK salen bien. Los .ai enlazados y los EPS sin previsualización aparecen en blanco, y el arreglo está pendiente.'},
-        idiomas:{estado:'parcial', nota:'Divide palabras en castellano, pero no en catalán, y el corrector ortográfico solo trae inglés. Nadie ha pedido el catalán en GitHub.'},
-        composicion:{estado:'no', nota:'No se compara con InDesign. Al abrir un IDML, pueden cambiar los saltos de línea y el número de páginas.'},
-        imprenta:{estado:'no', nota:'El proyecto la deja para la beta, junto con PDF/X-3 y los ajustes preestablecidos (de 65 a 110 h).'},
-        mac:{estado:'nd', nota:'Versión universal que pide macOS 11 o superior. El fallo de Metal solo afecta a macOS 15 con gráficas Intel antiguas.'}
-      },
-      senales:{}
-    },
-    vectorcraft:{
-      version:'0.25.2', fase:'alfa', pct:67, pctRevisado:'2026-10-10',
-      reqFuente:'doc', reqRevisado:'2026-12-06',
-      veredicto:{nivel:'parcial', texto:'Solo para pruebas'},
-      req:{
-        ai_abrir:{estado:'parcial', nota:'Abre los .ai compatibles con PDF y lee sus datos de edición, pero el propio proyecto reconoce que el intercambio de .ai con archivos reales aún no es fiable.'},
-        ai_guardar:{estado:'parcial', nota:'Guarda .ai compatible con PDF, aunque solo conserva los efectos vivos en objetos sencillos.'},
-        pdfx:{estado:'parcial', nota:'Exporta PDF/X-1a, X-3 y X-4 con marcas, sangrado y perfil ICC, y tiene un panel de comprobación previa (fuentes, enlaces y resolución). No consta ninguna validación certificada ni prueba en imprenta.'},
-        pantone:{estado:'no', nota:'No aparecen bibliotecas Pantone en su documentación. Sí conserva las tintas planas que traen tus .ai, EPS y PDF.'},
-        psd:{estado:'nd', nota:'Exporta PSD por capas, pero no consta que Photoshop 2020 los abra sin problemas.'},
-        mac:{estado:'nd', nota:'Versión universal (Intel y Apple silicon), firmada y notarizada.'},
-        cmyk:{estado:'si', nota:'Documentos en CMYK, vista previa de separaciones e impresión por separaciones.'},
-        sobre:{estado:'si', nota:'Conserva la sobreimpresión al abrir y exportar PDF y .ai, y hace reventados (Trap).'},
-        idiomas:{estado:'si', nota:'La interfaz está en castellano y en catalán.'}
-      },
-      senales:{}
-    },
-    photocraft:{
-      version:'0.24.1', fase:'alfa', pct:45, pctRevisado:'2026-10-17',
-      reqFuente:'doc', reqRevisado:'2026-12-06',
-      veredicto:{nivel:'no', texto:'No sirve para entregar PSD'},
-      req:{
-        psd_guardar:{estado:'no', nota:'El propio proyecto reconoce que Photoshop aún no acepta de forma fiable los PSD que escribe (#1281, #2469).'},
-        rendimiento:{estado:'parcial', nota:'Incumplía 22 de sus 25 objetivos de rendimiento (13 oct). En pruebas abre PSD de 2 GB y PSB de 4,4 GB.'},
-        pantone:{estado:'nd', nota:'No aparece en su documentación.'},
-        mac:{estado:'nd', nota:'Versión universal (Intel y Apple silicon), firmada y notarizada.'},
-        psd_abrir:{estado:'si', nota:'Abre PSD y PSB con capas, estilos y texto editable. Al reabrirlos y guardarlos, 307 de 309 archivos de prueba se ven igual.'},
-        cmyk:{estado:'si', nota:'Asigna y convierte perfiles ICC con los cuatro propósitos de interpretación y compensación de punto negro.'},
-        prueba:{estado:'si', nota:'Prueba en pantalla y aviso de gama.'},
-        tiff:{estado:'si', nota:'TIFF con capas y canales de tinta plana; PDF con las tintas planas como separaciones.'}
-      },
-      senales:{}
-    },
-    pdfcraft:{
-      version:'0.23.2', fase:'alfa', pct:50, pctRevisado:'2026-11-04',
-      reqFuente:'doc', reqRevisado:'2026-12-06',
-      veredicto:{nivel:'no', texto:'No sirve para preimpresión'},
-      req:{
-        preflight:{estado:'no', nota:'No tiene comprobación previa: ni perfiles, ni correcciones, ni informes.'},
-        pdfx:{estado:'no', nota:'Solo lee PDF/X: no los verifica ni los crea.'},
-        produccion:{estado:'no', nota:'No tiene vista previa de salida, separaciones ni control de tinta total. El proyecto lo estima en 25–45 h.'},
-        texto:{estado:'parcial', nota:'Puede corregir texto, pero el propio proyecto lo considera poco fiable.'},
-        fidelidad:{estado:'nd', nota:'Dibuja las páginas con una biblioteca ajena mientras termina su propio motor, y no se ha comparado con Acrobat.'},
-        mac:{estado:'nd', nota:'Versión universal (Intel y Apple silicon), firmada y notarizada.'},
-        organizar:{estado:'si', nota:'Organiza, combina y divide páginas.'},
-        comentarios:{estado:'si', nota:'Casi todos los tipos de comentario, útiles para pruebas con clientes.'}
-      },
-      senales:{}
-    },
-    lightcraft:{version:'0.22.0', fase:'alfa', pct:62, pctRevisado:'2026-11-15'},
-    filmcraft:{version:'0.21.0', fase:'alfa', pct:56, pctRevisado:'2026-11-15'},
-    effectcraft:{version:'0.26.0', fase:'alfa', pct:45, pctRevisado:'2026-11-15'},
-    anicraft:{version:'0.3.0', fechaVersion:'2026-11-28', fase:'alfa', faseTexto:'alfa temprana', pct:null},
-    texturecraft:{version:'0.6.1', fase:'alfa', pct:68, pctRevisado:'2026-11-25'},
-    materialcraft:{version:'0.4.1', versionNota:'en el código', fase:null, faseTexto:'sin fase declarada', pct:null}
-  }
 }
 ];
 
 /* ======================= TEXTOS FIJOS ======================= */
 const LEYENDA = `<div style="--c:var(--cian)">
   <div class="ley-fila"><span class="pista"><span class="relleno proyecto" style="width:60%"></span></span><p><b>Según el proyecto.</b> El porcentaje de «preparación para trabajo real» que publica cada app en su hoja de ruta. Lo calcula el propio proyecto; nadie lo ha medido por fuera.</p></div>
-  <div class="ley-fila"><span class="pista"><span class="relleno trabajo" style="width:35%"></span></span><p><b>Para tu trabajo.</b> Sale del semáforo de tus requisitos: cada «sí» vale 1 y cada «a medias», ½; lo que está sin comprobar no cuenta. Por ahora solo DesignCraft está auditada; en las demás, esta barra espera a su auditoría.</p></div>
+  <div class="ley-fila"><span class="pista"><span class="relleno trabajo" style="width:35%"></span></span><p><b>Para tu trabajo.</b> Sale del semáforo de tus requisitos: cada «sí» vale 1 y cada «a medias», ½; lo que está sin comprobar no cuenta. Por ahora solo DesignCraft está auditada a fondo; en las demás, esta barra espera a su auditoría.</p></div>
   <div class="ley-fila"><span class="pista"><i class="marca"></i></span><p>La raya de puntos marca el <b>75 %</b> que cada proyecto exige para declarar la beta. El final de la barra, el 100 %, es el programa de Adobe.</p></div>
   <div class="ley-fila"><span class="pasos"><i class="on"></i><i class="on actual"></i><i></i><i></i></span><p><b>Fase:</b> pre-alfa, alfa, beta y estable. Si una app cambia de fase, sale destacado en «Novedades».</p></div>
   <div class="ley-fila"><span class="sem"><i class="si"></i><i class="parcial"></i><i class="no"></i><i class="nd"></i></span><p><b>Semáforo:</b> sí, a medias, no y sin comprobar. La etiqueta <span class="tag-doc mono">DOC</span> indica que el estado sale solo de la documentación del proyecto, sin contrastar con las incidencias.</p></div>
@@ -646,16 +442,13 @@ const LEYENDA = `<div style="--c:var(--cian)">
   <p class="tenue">Las horas que se citan son horas de trabajo de agentes de IA que estima cada proyecto. No se pueden convertir en fechas.</p>
 </div>`;
 
-const LEGAL = `<p>A 6 de diciembre no hay constancia de que Adobe haya emprendido ninguna acción legal contra ArtCraft. En una ${ln('https://creativebloq.com/features/a-universe-in-which-ai-replaces-folks-i-dont-see-it-how-adobe-is-protecting-its-creatives','entrevista en Creative Bloq')} del 28 de noviembre, una directiva de Adobe dijo que estas alternativas de código abierto plantean dudas de seguridad y que Adobe responderá innovando y protegiendo su propiedad intelectual, sin anunciar ninguna medida concreta.</p>
-  <p>Los riesgos de marcas, de imitar la interfaz y de la ingeniería inversa de formatos son del proyecto, no de quien usa las apps. El código se publica con licencias MIT y Apache 2.0.</p>
-  <p>El blog oficial no publica nada desde enero de 2026, así que los cambios solo se pueden seguir en GitHub.</p>`;
-
 const METODO = `<ul class="lista">
-  <li><b>Cifras «según el proyecto»:</b> salen de la hoja de ruta (ROADMAP.md) de cada repositorio de storytold en GitHub. Algunas no se revisan desde octubre; por eso cada ficha dice cuándo se revisó la suya.</li>
-  <li><b>Semáforos:</b> el de DesignCraft es de la auditoría del 6 de diciembre, contrastada con las incidencias y los arreglos de GitHub. Los de VectorCraft, PhotoCraft y PdfCraft salen de una primera lectura de su documentación (etiqueta DOC).</li>
-  <li><b>Botón «Actualizar»</b>: lanza un robot en tu repositorio de GitHub que vuelve a leer los repositorios, la web de ArtCraft y las noticias, y guarda una foto con fecha. Al llegar, «Novedades» la compara con lo que tenías en pantalla.</li>
-  <li><b>Lo que el robot no hace:</b> leer Discord ni juzgar. Copia los semáforos y los veredictos de la última auditoría: solo una auditoría o una prueba real los cambia. Si no puede leer un dato, mantiene el anterior y lo dice en el resumen.</li>
-  <li><b>Auditoría completa:</b> en tu proyecto de Claude, escribe «Actualiza la auditoría de DesignCraft».</li>
+  <li><b>Una sola fuente y una sola fecha.</b> Todo lo que ves lo escribe la auditoría, y todo es de la fecha que figura arriba. La única fecha distinta es la de publicación de cada versión, que es un dato de la propia app.</li>
+  <li><b>Cada lunes a las 8:00</b>, una tarea programada de Claude repite la auditoría completa: versiones, hojas de ruta, incidencias y arreglos de GitHub, la web de ArtCraft y la prensa. Después publica aquí el resultado y te envía un resumen al móvil.</li>
+  <li><b>Cifras «según el proyecto»:</b> salen de la hoja de ruta (ROADMAP.md) de cada repositorio de storytold en GitHub. Lo que el proyecto dice de sí mismo se distingue de lo comprobado.</li>
+  <li><b>Semáforos:</b> el de DesignCraft se contrasta con las incidencias y con los arreglos que de verdad están integrados. Los de VectorCraft, PhotoCraft y PdfCraft salen de su documentación (etiqueta DOC).</li>
+  <li><b>Lo que la auditoría no puede comprobar</b> lo dice en «Novedades», en lugar de darlo por bueno.</li>
+  <li><b>Auditoría fuera de calendario:</b> en tu proyecto de Claude, escribe «Actualiza la auditoría de DesignCraft».</li>
 </ul>`;
 
 const MIT = `MIT License
@@ -691,22 +484,45 @@ const CREDITOS = `<p>Iconos de las apps: © 2026 ArtCraft Team y los colaborador
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic'];
 function fmtFecha(iso){
   if(!iso) return '—';
-  const s = String(iso);
-  if(s.indexOf('T') > 0){
-    const d = new Date(s);
-    if(isNaN(d.getTime())) return esc(s);
-    const hh = String(d.getHours()).padStart(2,'0'), mm = String(d.getMinutes()).padStart(2,'0');
-    return `${d.getDate()} ${MESES[d.getMonth()]} ${d.getFullYear()} · ${hh}:${mm}`;
-  }
-  const p = s.split('-').map(Number);
-  if(p.length < 3 || p.some(isNaN)) return esc(s);
+  const p = String(iso).slice(0, 10).split('-').map(Number);
+  if(p.length < 3 || p.some(isNaN)) return esc(iso);
   return `${p[2]} ${MESES[p[1]-1]} ${p[0]}`;
 }
 const fmtNum = n => (n == null ? '—' : Number(n).toLocaleString('es-ES'));
 function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function enlazar(t, repo){
-  return t.replace(/(^|[\s(])(PR\s)?#(\d{2,5})\b/g, (m, pre, p, n) =>
+function enlazar(h, repo){
+  return h.replace(/(^|[\s(])(PR\s)?#(\d{2,5})\b/g, (m, pre, p, n) =>
     `${pre}<a href="${GH}${repo}/${p ? 'pull' : 'issues'}/${n}" target="_blank" rel="noopener">${p ? 'PR ' : ''}#${n}</a>`);
+}
+/* Texto de la auditoría: se escapa todo y solo se admiten **negrita**, [enlace](https://…),
+   #123 (incidencia) y PR #123 del repositorio de la app. */
+function fmt(t, repo){
+  let h = esc(t);
+  h = h.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, (m, txt, url) => `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`);
+  h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  return enlazar(h, repo || 'designcraft');
+}
+function celda(t, repo){
+  const m = /^(si|parcial|no|nd):(.*)$/.exec(String(t || ''));
+  return m ? `<span class="mini ${m[1]}">${esc(m[2])}</span>` : fmt(t, repo);
+}
+function bloques(lista, repo){
+  return (Array.isArray(lista) ? lista : []).map(b => {
+    if(!b || typeof b !== 'object') return '';
+    if(b.p) return `<p>${fmt(b.p, repo)}</p>`;
+    if(b.tenue) return `<p class="tenue">${fmt(b.tenue, repo)}</p>`;
+    if(Array.isArray(b.lista)) return `${b.titulo ? `<h4>${fmt(b.titulo, repo)}</h4>` : ''}<ul class="lista">${b.lista.map(x => `<li>${fmt(x, repo)}</li>`).join('')}</ul>`;
+    if(b.tabla){
+      const cab = (b.tabla.cabecera || []).map(x => `<th>${esc(x)}</th>`).join('');
+      const filas = (b.tabla.filas || []).map(f => `<tr>${f.map(x => `<td>${celda(x, repo)}</td>`).join('')}</tr>`).join('');
+      return `${b.titulo ? `<h4>${fmt(b.titulo, repo)}</h4>` : ''}<div class="tabla-env"><table><thead><tr>${cab}</tr></thead><tbody>${filas}</tbody></table></div>`;
+    }
+    if(b.aviso){
+      const a = b.aviso;
+      return `<div class="callout azul"><b>${fmt(a.titulo || '', repo)}</b> ${fmt(a.texto || '', repo)}${Array.isArray(a.pasos) && a.pasos.length ? `<ol class="lista">${a.pasos.map(x => `<li>${fmt(x, repo)}</li>`).join('')}</ol>` : ''}</div>`;
+    }
+    return '';
+  }).join('');
 }
 function contarReq(req){
   const c = {si:0, parcial:0, no:0, nd:0};
@@ -719,47 +535,27 @@ function pctTrabajo(req){
   return tot ? Math.round((c.si + c.parcial * 0.5) / tot * 100) : null;
 }
 const resumenReq = req => { const c = contarReq(req); return `${c.si} sí · ${c.parcial} a medias · ${c.no} no`; };
+function diasDesde(iso){
+  const p = String(iso).slice(0, 10).split('-').map(Number);
+  const f = new Date(p[0], p[1] - 1, p[2]);
+  return Math.floor((Date.now() - f.getTime()) / 864e5);
+}
 
-/* ======================= ESTADO ======================= */
-let historial = normalizar(HISTORIAL_BASE);
-let fechaAhora = null, fechaBase = null, origenDatos = 'incluidos en la página';
-
-function normalizar(lista){
-  const m = new Map();
-  lista.forEach(s => { if(s && typeof s.fecha === 'string' && s.apps && typeof s.apps === 'object') m.set(s.fecha, s); });
-  return Array.from(m.values()).sort((a, b) => a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0);
-}
-const porFecha = f => historial.find(s => s.fecha === f) || null;
-const ultima = () => historial[historial.length - 1];
-function anterior(f){ const i = historial.findIndex(s => s.fecha === f); return i > 0 ? historial[i-1] : null; }
-function leerVisto(){ try { return localStorage.getItem('artcraft.visto'); } catch(e){ return null; } }
-function guardarVisto(f){ try { localStorage.setItem('artcraft.visto', f); } catch(e){} }
-function elegirBase(){
-  const u = ultima(), visto = leerVisto();
-  if(visto && visto < u.fecha && porFecha(visto)) return visto;
-  const a = anterior(u.fecha);
-  return a ? a.fecha : null;
-}
-function ultimoVeredicto(){
-  for(let i = historial.length - 1; i >= 0; i--){
-    const s = historial[i];
-    if(s.fecha <= fechaAhora && s.veredicto) return {fecha:s.fecha, texto:s.veredicto};
-  }
-  return {fecha:fechaAhora, texto:''};
-}
+/* ======================= DATOS ======================= */
+let auditorias = [];
+const orden = a => `${a.fecha} ${a.hora || '00:00'}`;
 
 /* ======================= NOVEDADES ======================= */
 function calcularNovedades(a, b){
-  const dest = [], normales = [], iguales = [], primeras = [];
+  const dest = [], normales = [], iguales = [];
   const sa = a.suite || {}, sb = b.suite || {};
   if(sa.appsWeb != null && sb.appsWeb != null){
     if(sa.appsWeb !== sb.appsWeb) normales.push({campo:'Apps en la web de ArtCraft', antes:String(sa.appsWeb), ahora:String(sb.appsWeb), tono:'neutro', flecha: sb.appsWeb > sa.appsWeb ? '▲' : '▼'});
     else iguales.push(`Apps en la web de ArtCraft: ${sb.appsWeb}`);
   }
-  FICHAS.forEach(f => {
+  APPS.forEach(f => {
     const x = a.apps && a.apps[f.id], y = b.apps && b.apps[f.id];
-    if(!y) return;
-    if(!x){ primeras.push(f); return; }
+    if(!x || !y) return;
     const fx = x.fase || null, fy = y.fase || null;
     if(fx !== fy){
       const sube = FASES.indexOf(fy) > FASES.indexOf(fx);
@@ -768,6 +564,9 @@ function calcularNovedades(a, b){
     if(x.veredicto && y.veredicto && x.veredicto.nivel !== y.veredicto.nivel){
       dest.push({f, campo:'Veredicto para tu trabajo', antes:x.veredicto.texto, ahora:y.veredicto.texto, tono:'neutro', destacada:true});
     }
+    if(x.bloqueo && y.bloqueo && !!x.bloqueo.resuelto !== !!y.bloqueo.resuelto){
+      dest.push({f, campo:'Bloqueo de la alfa', antes:x.bloqueo.resuelto ? 'resuelto' : 'sin resolver', ahora:y.bloqueo.resuelto ? 'resuelto' : 'sin resolver', tono: y.bloqueo.resuelto ? 'bueno' : 'malo', destacada:true});
+    }
     if(x.version && y.version && x.version !== y.version) normales.push({f, campo:'Versión', antes:'v' + x.version, ahora:'v' + y.version, tono:'neutro'});
     if(x.pct != null && y.pct != null){
       if(x.pct !== y.pct) normales.push({f, campo:'Según el proyecto', antes:x.pct + ' %', ahora:y.pct + ' %', tono: y.pct > x.pct ? 'bueno' : 'malo', flecha: y.pct > x.pct ? '▲' : '▼'});
@@ -775,10 +574,8 @@ function calcularNovedades(a, b){
     } else if(x.pct == null && y.pct != null){
       normales.push({f, campo:'Según el proyecto', antes:'sin cifra', ahora:y.pct + ' %', tono:'neutro'});
     }
-    if(x.incAbiertas != null && y.incAbiertas != null && x.incAbiertas !== y.incAbiertas){
+    if(f.id === 'designcraft' && x.incAbiertas != null && y.incAbiertas != null && x.incAbiertas !== y.incAbiertas){
       normales.push({f, campo:'Incidencias abiertas', antes:fmtNum(x.incAbiertas), ahora:fmtNum(y.incAbiertas), tono: y.incAbiertas > x.incAbiertas ? 'malo' : 'bueno', flecha: y.incAbiertas > x.incAbiertas ? '▲' : '▼'});
-    } else if(x.incAbiertas == null && y.incAbiertas != null){
-      normales.push({f, campo:'Incidencias abiertas', antes:'sin medir', ahora:fmtNum(y.incAbiertas), tono:'neutro'});
     }
     if(x.req && y.req){
       (f.requisitos || []).forEach(r => {
@@ -791,49 +588,30 @@ function calcularNovedades(a, b){
     } else if(!x.req && y.req){
       normales.push({f, campo:'Semáforo de requisitos', antes:'sin semáforo', ahora:resumenReq(y.req), tono:'neutro'});
     }
-    if(x.claves && y.claves){
-      Object.keys(y.claves).forEach(k => {
-        const ka = x.claves[k], kb = y.claves[k];
-        if(ka && kb && ka.estado !== kb.estado) dest.push({f, campo:kb.texto || k, antes:ka.estado, ahora:kb.estado, tono:'neutro', destacada:true});
-      });
-    }
   });
-  return {dest, normales, iguales, primeras};
+  return {dest, normales, iguales};
 }
 function filaNov(n){
   const ico = n.f ? `<img src="${ICONOS[n.f.id] || ''}" alt="">` : `<span class="ico-suite" aria-hidden="true"></span>`;
   const tit = (n.f ? esc(n.f.nombre) + ' · ' : '') + esc(n.campo);
   return `<li class="nov ${n.destacada ? 'destacada' : ''}">${ico}<div><div class="nov-tit">${tit}</div><div class="nov-val mono"><span class="antes">${esc(n.antes)}</span> → <span class="${n.tono}">${esc(n.ahora)}</span></div></div>${n.flecha ? `<span class="flecha ${n.tono}" aria-hidden="true">${n.flecha}</span>` : '<span></span>'}</li>`;
 }
-function panelNovedades(ahora, base){
-  const opciones = historial.filter(s => s.fecha !== ahora.fecha).slice().reverse()
-    .map(s => `<option value="${esc(s.fecha)}"${base && s.fecha === base.fecha ? ' selected' : ''}>${fmtFecha(s.fecha)} · ${s.origen === 'robot' ? 'robot' : 'auditoría'}</option>`).join('');
+function panelNovedades(ahora, antes){
   let cuerpo = '';
-  if(!base){
-    cuerpo = `<p class="tenue">Es la primera foto: aún no hay nada con qué compararla.</p>`;
-  } else {
-    const n = calcularNovedades(base, ahora);
+  const notas = Array.isArray(ahora.novedades) ? ahora.novedades : [];
+  if(notas.length) cuerpo += `<ul class="lista notas">${notas.map(x => `<li>${fmt(x, 'designcraft')}</li>`).join('')}</ul>`;
+  if(antes){
+    const n = calcularNovedades(antes, ahora);
     const filas = n.dest.concat(n.normales);
-    if(!filas.length && !n.primeras.length) cuerpo += `<p class="tenue">Sin cambios desde el ${fmtFecha(base.fecha)}.</p>`;
-    if(filas.length) cuerpo += `<ul class="novs">${filas.map(filaNov).join('')}</ul>`;
-    if(n.primeras.length) cuerpo += `<div class="primeras"><span class="tenue">Primera foto en el seguimiento:</span> ${n.primeras.map(f => `<span class="mini-app"><img src="${ICONOS[f.id] || ''}" alt="">${esc(f.nombre)}</span>`).join('')}</div>`;
+    if(filas.length) cuerpo += `<h4 class="nov-sub">Cambios en las cifras respecto a la auditoría anterior</h4><ul class="novs">${filas.map(filaNov).join('')}</ul>`;
+    else if(!notas.length) cuerpo += `<p class="tenue">Sin cambios respecto a la auditoría anterior.</p>`;
     if(n.iguales.length) cuerpo += `<details class="mini" id="nov-iguales"><summary>Sin cambios (${n.iguales.length})<span class="chev" aria-hidden="true"></span></summary><ul class="lista">${n.iguales.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
+  } else if(!notas.length){
+    cuerpo += `<p class="tenue">Es la primera auditoría: aún no hay nada con qué compararla.</p>`;
   }
-  const noticias = Array.isArray(ahora.noticias) && ahora.noticias.length
-    ? `<h4 style="margin:16px 0 0;font-size:13px">Noticias</h4><ul class="noticias">${ahora.noticias.map(x => {
-        const url = /^https?:\/\//i.test(x.url || '') ? x.url : null;
-        const t = esc(x.titulo || x.url || '');
-        return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${t}</a>` : t}${x.fuente ? ` <span class="tenue">· ${esc(x.fuente)}</span>` : ''}</li>`;
-      }).join('')}</ul>` : '';
-  const ia = ahora.resumenIA
-    ? `<div class="ia"><div class="ia-kicker mono">RESUMEN AUTOMÁTICO · SIN VERIFICAR</div><p>${esc(ahora.resumenIA)}</p></div>`
-    : `<div class="ia"><div class="ia-kicker mono">RESUMEN AUTOMÁTICO</div><p>Esta foto es de una auditoría: su conclusión está arriba. Las fotos del robot traen aquí un resumen automático de lo que ha cambiado.</p></div>`;
   return `<details class="panel" id="panel-novedades" open>
-    <summary><span class="ico-nov" aria-hidden="true">↻</span><span>Novedades</span><span class="rango mono">${base ? fmtFecha(base.fecha) + ' → ' : ''}${fmtFecha(ahora.fecha)}</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="cuerpo">
-      ${opciones ? `<label class="comparar"><span>Comparar la foto actual con</span><select id="sel-base">${opciones}</select></label>` : ''}
-      ${cuerpo}${noticias}${ia}
-    </div>
+    <summary><span class="ico-nov" aria-hidden="true">↻</span><span>Novedades de esta auditoría</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="cuerpo">${cuerpo}</div>
   </details>`;
 }
 
@@ -851,23 +629,29 @@ function filaBarra(etq, valor, clase, vacio){
 }
 function filaReq(f, r, e){
   const es = ESTADOS[e.estado] || ESTADOS.nd;
-  return `<li class="req ${es.c}"><span class="dot" aria-hidden="true"></span><div><div class="req-tit">${esc(r.nombre)}<span class="req-est">${es.t}</span></div>${e.nota ? `<p>${enlazar(esc(e.nota), f.repo)}</p>` : ''}</div></li>`;
+  return `<li class="req ${es.c}"><span class="dot" aria-hidden="true"></span><div><div class="req-tit">${esc(r.nombre)}<span class="req-est">${es.t}</span></div>${e.nota ? `<p>${fmt(e.nota, f.repo)}</p>` : ''}</div></li>`;
 }
 function sub(appId, n, titulo, cuenta, cuerpo, abierto){
   return `<details class="sub" id="sub-${appId}-${n}"${abierto ? ' open' : ''}><summary><span class="num mono">0${n}/</span><span class="sub-tit">${titulo}${cuenta ? `<span class="cuenta mono">${cuenta}</span>` : ''}</span><span class="chev" aria-hidden="true"></span></summary><div class="sub-cuerpo">${cuerpo}</div></details>`;
 }
 function seccionRetos(f, d){
-  let h = f.distancia ? `<p class="distancia mono">${esc(f.distancia)}</p>` : '';
-  if(d.reqFuente === 'doc') h += `<p class="nota-fuente"><span class="tag-doc mono">DOC</span>Primera lectura de su documentación (${fmtFecha(d.reqRevisado)}). Falta contrastarla con las incidencias, como se hizo con DesignCraft.</p>`;
-  if(f.bloqueo) h += f.bloqueo(d);
+  let h = d.distancia ? `<p class="distancia mono">${esc(d.distancia)}</p>` : '';
+  if(d.fuente === 'doc') h += `<p class="nota-fuente"><span class="tag-doc mono">DOC</span>Estado tomado de su documentación. Falta contrastarlo con las incidencias, como se hace con DesignCraft.</p>`;
+  if(d.bloqueo){
+    const ok = !!d.bloqueo.resuelto;
+    h += `<div class="callout ${ok ? 'ok' : ''}"><b>Bloqueo de la alfa: ${ok ? 'resuelto' : 'sigue sin resolver'}.</b> ${fmt(d.bloqueo.texto || '', f.repo)}</div>`;
+  }
   if(d.req){
     const filas = (f.requisitos || []).filter(r => d.req[r.id] && d.req[r.id].estado !== 'si')
-      .sort((p, q) => ESTADOS[d.req[p.id].estado].orden - ESTADOS[d.req[q.id].estado].orden);
+      .sort((p, q) => (ESTADOS[d.req[p.id].estado] || ESTADOS.nd).orden - (ESTADOS[d.req[q.id].estado] || ESTADOS.nd).orden);
     if(filas.length) h += `<ul class="reqs">${filas.map(r => filaReq(f, r, d.req[r.id])).join('')}</ul>`;
   }
-  if(f.retos && f.retos.length) h += `<p class="tenue" style="margin-bottom:0">Según el propio proyecto:</p><ul class="lista">${f.retos.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  if(f.problemas) h += f.problemas;
-  return h;
+  if(Array.isArray(d.retos) && d.retos.length) h += `<p class="tenue" style="margin-bottom:0">Según el propio proyecto:</p><ul class="lista">${d.retos.map(x => `<li>${fmt(x, f.repo)}</li>`).join('')}</ul>`;
+  if(d.problemas && Array.isArray(d.problemas.items) && d.problemas.items.length){
+    const ref = d.problemas.issue ? ` <span class="mono tenue">· lista ${ln(`${GH}${f.repo}/issues/${Number(d.problemas.issue)}`, '#' + Number(d.problemas.issue))} del proyecto</span>` : '';
+    h += `<h4>Problemas conocidos que afectan a la maquetación${ref}</h4><ul class="lista">${d.problemas.items.map(x => `<li>${fmt(x, f.repo)}</li>`).join('')}</ul>`;
+  }
+  return h || '<p class="tenue">Sin datos.</p>';
 }
 function seccionHace(f, d){
   let h = '';
@@ -875,30 +659,31 @@ function seccionHace(f, d){
     const verdes = (f.requisitos || []).filter(r => d.req[r.id] && d.req[r.id].estado === 'si');
     if(verdes.length) h += `<ul class="reqs">${verdes.map(r => filaReq(f, r, d.req[r.id])).join('')}</ul>`;
   }
-  if(f.hace && f.hace.length) h += `<ul class="lista">${f.hace.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  if(Array.isArray(d.hace) && d.hace.length) h += `<ul class="lista">${d.hace.map(x => `<li>${fmt(x, f.repo)}</li>`).join('')}</ul>`;
   return h || '<p class="tenue">Sin datos.</p>';
 }
 function seccionSenales(f, d){
   const s = d.senales || {};
-  let h = `<ul class="senales">${(f.senales || []).map(x => `<li class="${s[x.id] ? 'hecha' : ''}"><span class="caja" aria-hidden="true"></span><span>${x.t}</span></li>`).join('')}</ul>`;
-  if(d.pctRevisado) h += `<p class="revisado mono">El proyecto revisó su porcentaje por última vez el ${fmtFecha(d.pctRevisado)}.</p>`;
-  h += `<div class="fuentes"><span class="fuentes-tit mono">FUENTES</span>${(f.fuentes || []).map(x => ln(x[0], esc(x[1]))).join('')}</div>`;
+  let h = `<ul class="senales">${(f.senales || []).map(x => `<li class="${s[x.id] ? 'hecha' : ''}"><span class="caja" aria-hidden="true"></span><span>${fmt(x.t, f.repo)}</span></li>`).join('')}</ul>`;
+  const fuentes = (f.fuentes || []).slice();
+  if(d.problemas && d.problemas.issue) fuentes.push([`${GH}${f.repo}/issues/${Number(d.problemas.issue)}`, 'Problemas conocidos']);
+  h += `<div class="fuentes"><span class="fuentes-tit mono">FUENTES</span>${fuentes.map(x => ln(x[0], esc(x[1]))).join('')}</div>`;
   return h;
 }
 function renderApp(f, num, d){
   d = d || {};
   const v = d.veredicto || {nivel:'nd', texto:'Sin auditar'};
-  const pT = d.auditado ? pctTrabajo(d.req) : null;
+  const pT = d.fuente === 'auditoria' ? pctTrabajo(d.req) : null;
   const meta = [];
   if(d.version) meta.push(`v${esc(d.version)}${d.versionNota ? ' ' + esc(d.versionNota) : ''}`);
-  if(d.fechaVersion) meta.push(fmtFecha(d.fechaVersion));
+  if(d.fechaVersion) meta.push(`publicada el ${fmtFecha(d.fechaVersion)}`);
   if(d.incAbiertas != null) meta.push(`${fmtNum(d.incAbiertas)} incidencias abiertas`);
   let cuenta = '';
   if(d.req){
     const c = contarReq(d.req);
     cuenta = [c.no ? `${c.no} no` : '', c.parcial ? `${c.parcial} a medias` : '', c.nd ? `${c.nd} sin comprobar` : ''].filter(Boolean).join(' · ');
-  } else if(f.retos){
-    cuenta = `${f.retos.length} ${f.retos.length === 1 ? 'reto' : 'retos'}`;
+  } else if(Array.isArray(d.retos)){
+    cuenta = `${d.retos.length} ${d.retos.length === 1 ? 'reto' : 'retos'}`;
   }
   const hechas = (f.senales || []).filter(x => d.senales && d.senales[x.id]).length;
   return `<details class="app" id="app-${f.id}">
@@ -914,7 +699,7 @@ function renderApp(f, num, d){
       <span class="chev" aria-hidden="true"></span>
       <div class="app-estado">
         <span class="pill ${esc(v.nivel)}"><span class="dot" aria-hidden="true"></span>${esc(v.texto)}</span>
-        ${d.reqFuente === 'doc' ? '<span class="tag-doc mono" title="Estado tomado solo de la documentación del proyecto">DOC</span>' : ''}
+        ${d.fuente === 'doc' ? '<span class="tag-doc mono" title="Estado tomado solo de la documentación del proyecto">DOC</span>' : ''}
         ${faseHTML(d)}
       </div>
       <div class="barras">
@@ -926,7 +711,7 @@ function renderApp(f, num, d){
     <div class="app-cuerpo">
       ${sub(f.id, 1, 'Lo que aún no consigue', cuenta, seccionRetos(f, d), true)}
       ${sub(f.id, 2, 'Lo que ya hace', '', seccionHace(f, d))}
-      ${sub(f.id, 3, 'Compatibilidad con tus archivos de Adobe 2020', '', f.compat || '<p class="tenue">Sin datos.</p>')}
+      ${sub(f.id, 3, 'Compatibilidad con tus archivos de Adobe 2020', '', bloques(d.compat, f.repo) || '<p class="tenue">Sin datos.</p>')}
       ${sub(f.id, 4, 'Señales de «a punto» y fuentes', `${hechas}/${(f.senales || []).length}`, seccionSenales(f, d))}
     </div>
   </details>`;
@@ -934,14 +719,14 @@ function renderApp(f, num, d){
 
 /* ======================= SECCIONES ======================= */
 function chipsResumen(ahora){
-  const ds = FICHAS.map(f => ({f, d: ahora.apps[f.id] || {}}));
+  const ds = APPS.map(f => ({f, d: (ahora.apps || {})[f.id] || {}}));
   const n = k => ds.filter(x => x.d.fase === k).length;
   const sinFase = ds.filter(x => !x.d.fase).length;
   const conPct = ds.filter(x => x.d.pct != null);
   const max = conPct.reduce((m, x) => (!m || x.d.pct > m.d.pct) ? x : m, null);
   const llegan = conPct.filter(x => x.d.pct >= 75).length;
   const chips = [
-    `<b>${FICHAS.length}</b> apps`,
+    `<b>${APPS.length}</b> apps`,
     `<b>${n('pre-alfa')}</b> en pre-alfa`,
     `<b>${n('alfa')}</b> en alfa`,
     `<b>${n('beta') + n('estable')}</b> en beta o estable`,
@@ -952,186 +737,73 @@ function chipsResumen(ahora){
   return chips.map(c => `<span class="chip">${c}</span>`).join('');
 }
 function veredictoHTML(t){
-  const e = esc(t), i = e.indexOf('. ');
-  const h = i > 0 ? `<b>${e.slice(0, i + 1)}</b>${e.slice(i + 1)}` : e;
-  return enlazar(h, 'designcraft');
+  const s = String(t || ''), i = s.indexOf('. ');
+  return i > 0 ? `<b>${fmt(s.slice(0, i + 1))}</b> ${fmt(s.slice(i + 2))}` : fmt(s);
 }
 function panel(id, titulo, cuerpo, abierto){
   return `<details class="panel" id="${id}"${abierto ? ' open' : ''}><summary><span>${titulo}</span><span class="chev" aria-hidden="true"></span></summary><div class="cuerpo">${cuerpo}</div></details>`;
 }
 function historialHTML(){
-  const filas = historial.slice().reverse().map(s => {
+  const filas = auditorias.map(s => {
     const d = (s.apps && s.apps.designcraft) || {};
-    return `<tr><td class="mono">${fmtFecha(s.fecha)}</td><td>${s.origen === 'robot' ? 'Robot' : 'Auditoría'}</td><td class="mono">${d.version ? 'v' + esc(d.version) : '—'}</td><td>${esc(d.fase || '—')}</td><td class="mono">${d.pct != null ? d.pct + ' %' : 'sin medir'}</td><td class="mono">${d.incAbiertas != null ? fmtNum(d.incAbiertas) : 'sin medir'}</td><td>${esc(s.veredicto || s.resumenIA || '—')}</td></tr>`;
+    return `<tr><td class="mono">${fmtFecha(s.fecha)}</td><td>${s.tipo === 'automatica' ? 'Automática' : 'A mano'}</td><td class="mono">${d.version ? 'v' + esc(d.version) : '—'}</td><td>${esc(d.fase || '—')}</td><td class="mono">${d.pct != null ? d.pct + ' %' : 'sin medir'}</td><td class="mono">${d.incAbiertas != null ? fmtNum(d.incAbiertas) : 'sin medir'}</td><td>${veredictoHTML(s.conclusion || '—')}</td></tr>`;
   }).join('');
-  return `<p>Cada foto guarda el estado de ese día; las columnas son de DesignCraft. La más reciente va primero.</p><div class="tabla-env"><table><thead><tr><th>Fecha</th><th>Origen</th><th>Versión</th><th>Fase</th><th>Preparación</th><th>Incidencias</th><th>Conclusión</th></tr></thead><tbody>${filas}</tbody></table></div>`;
+  return `<p>Una fila por auditoría; las columnas son de DesignCraft. La más reciente va primero.</p><div class="tabla-env"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Versión</th><th>Fase</th><th>Preparación</th><th>Incidencias</th><th>Conclusión</th></tr></thead><tbody>${filas}</tbody></table></div>`;
 }
 function otrasHTML(ahora){
-  const total = ahora.suite && ahora.suite.appsWeb;
-  return `<p>${total ? `La web de ArtCraft reúne ${total} apps.` : 'La suite tiene más apps.'} Estas no imitan programas de Adobe y quedan fuera de la comparación:</p>
-    <p class="otras mono">WordCraft (Word) · DeckCraft (PowerPoint) · GridCraft (Excel) · FigCraft (Figma) · SoundCraft (audio) · CADCraft (CAD) · Craft Anything</p>
+  const s = ahora.suite || {};
+  return `<p>${s.appsWeb ? `La web de ArtCraft reúne ${esc(s.appsWeb)} apps.` : 'La suite tiene más apps.'}${s.lanzador ? ` El lanzador, que las instala y actualiza, va por la versión ${esc(s.lanzador)}.` : ''} Estas no imitan programas de Adobe y quedan fuera de la comparación:</p>
+    <p class="otras mono">${esc(s.otras || '—')}</p>
     <p>${ln('https://getartcraft.com/apps','Todas las apps en la web de ArtCraft')}</p>`;
 }
-
+function legalHTML(ahora){
+  const l = Array.isArray(ahora.legal) ? ahora.legal : [];
+  return l.length ? l.map(x => `<p>${fmt(x)}</p>`).join('') : '<p class="tenue">Sin datos.</p>';
+}
+function renderSello(ahora){
+  const el = document.getElementById('sello');
+  if(!el) return;
+  el.innerHTML = `<span class="k mono">AUDITORÍA</span><span class="f mono">${fmtFecha(ahora.fecha)}${ahora.hora ? ' · ' + esc(ahora.hora) : ''}</span><span class="r">${ahora.tipo === 'automatica' ? 'Automática' : 'Hecha a mano'} · se actualiza cada lunes a las 8:00</span>`;
+}
 function renderTodo(){
-  const abiertos = new Set(Array.from(document.querySelectorAll('details[id]')).filter(d => d.open).map(d => d.id));
-  const habia = !!document.getElementById('panel-novedades');
-  const ahora = porFecha(fechaAhora);
-  const base = fechaBase ? porFecha(fechaBase) : null;
-  const ver = ultimoVeredicto();
+  const ahora = auditorias[0], antes = auditorias[1] || null;
   let h = `<section class="seccion" aria-labelledby="t-estado">
       <h2 class="seccion-tit" id="t-estado"><span class="num mono">01/</span>Estado</h2>
       <div class="veredicto">
-        <div class="v-kicker mono">CONCLUSIÓN · AUDITORÍA DEL ${fmtFecha(ver.fecha).toUpperCase()}</div>
-        <p>${veredictoHTML(ver.texto)}</p>
+        <div class="v-kicker mono">CONCLUSIÓN</div>
+        <p>${veredictoHTML(ahora.conclusion)}</p>
         <div class="chips">${chipsResumen(ahora)}</div>
       </div>
-      ${panelNovedades(ahora, base)}
+      ${panelNovedades(ahora, antes)}
     </section>`;
   h += GRUPOS.map(g => {
-    const apps = FICHAS.filter(f => f.grupo === g.id);
+    const apps = APPS.filter(f => f.grupo === g.id);
     return `<section class="seccion" style="--c:${g.color}" aria-labelledby="t-${g.id}">
       <h2 class="seccion-tit" id="t-${g.id}"><span class="num mono">${g.num}</span>${esc(g.titulo)}<span class="nota mono">${esc(g.nota)} · ${apps.length} ${apps.length === 1 ? 'app' : 'apps'}</span></h2>
-      ${apps.map(f => renderApp(f, FICHAS.indexOf(f) + 1, ahora.apps[f.id])).join('')}
+      ${apps.map(f => renderApp(f, APPS.indexOf(f) + 1, (ahora.apps || {})[f.id])).join('')}
     </section>`;
   }).join('');
   h += `<section class="seccion" aria-labelledby="t-contexto">
       <h2 class="seccion-tit" id="t-contexto"><span class="num mono">06/</span>Contexto</h2>
       ${panel('ctx-otras', 'Resto de la suite', otrasHTML(ahora))}
-      ${panel('ctx-legal', 'Aspectos legales', LEGAL)}
-      ${panel('ctx-historial', 'Historial de fotos', historialHTML())}
+      ${panel('ctx-legal', 'Aspectos legales', legalHTML(ahora))}
+      ${panel('ctx-historial', 'Historial de auditorías', historialHTML())}
       ${panel('ctx-metodo', 'Cómo se hace esta página', METODO)}
       ${panel('ctx-creditos', 'Créditos y licencias', CREDITOS)}
       ${panel('panel-leyenda', 'Cómo leer esta página', LEYENDA)}
     </section>`;
   document.getElementById('principal').innerHTML = h;
-  if(habia) document.querySelectorAll('details[id]').forEach(d => { d.open = abiertos.has(d.id); });
-  const sel = document.getElementById('sel-base');
-  if(sel) sel.addEventListener('change', () => { fechaBase = sel.value; renderTodo(); });
-  renderEstadoDatos();
+  renderSello(ahora);
+  const dias = diasDesde(ahora.fecha);
+  if(dias > 8) mostrarAviso(`La auditoría más reciente es del ${fmtFecha(ahora.fecha)}: la de este lunes no ha llegado. Mira el resumen en tu móvil o escribe en tu proyecto de Claude «Actualiza la auditoría de DesignCraft».`);
 }
-function renderEstadoDatos(){
-  const el = document.getElementById('estado-datos');
-  const a = porFecha(fechaAhora);
-  if(!el || !a) return;
-  el.innerHTML = `<span><b>FOTO</b>${fmtFecha(a.fecha)}</span><span><b>ORIGEN</b>${a.origen === 'robot' ? 'robot' : 'auditoría'}</span><span><b>DATOS</b>${esc(origenDatos)}</span>${fechaBase ? `<span><b>COMPARADA CON</b>${fmtFecha(fechaBase)}</span>` : ''}`;
-}
-
-/* ======================= ACTUALIZAR ======================= */
 function mostrarAviso(html, tipo){
   const el = document.getElementById('aviso');
   el.className = 'aviso' + (tipo === 'ok' ? ' ok' : '');
   el.innerHTML = html;
   el.hidden = false;
 }
-function detectarRepo(){
-  const h = location.hostname;
-  if(!/\.github\.io$/i.test(h)) return null;
-  const owner = h.split('.')[0];
-  const seg = location.pathname.split('/').filter(Boolean);
-  const repo = seg.length && !/\.html?$/i.test(seg[0]) ? seg[0] : `${owner}.github.io`;
-  return {owner, repo};
-}
-async function cargarRemoto(trasActualizar){
-  if(!/^https?:$/.test(location.protocol)) return false;
-  let datos;
-  try {
-    const r = await fetch('datos/historial.json?t=' + Date.now(), {cache:'no-store'});
-    if(!r.ok) return false;
-    datos = await r.json();
-  } catch(e){ return false; }
-  const lista = Array.isArray(datos) ? datos : (datos && Array.isArray(datos.historial) ? datos.historial : null);
-  if(!lista) return false;
-  const enPantalla = fechaAhora;
-  historial = normalizar(HISTORIAL_BASE.concat(lista));
-  origenDatos = 'datos/historial.json';
-  const u = ultima();
-  if(u.fecha !== enPantalla){
-    fechaAhora = u.fecha;
-    fechaBase = trasActualizar ? enPantalla : elegirBase();
-    renderTodo();
-    guardarVisto(fechaAhora);
-    if(trasActualizar){
-      mostrarAviso(`Han llegado datos nuevos del ${fmtFecha(u.fecha)}. En «Novedades» ves qué ha cambiado respecto a lo que tenías en pantalla.`, 'ok');
-      const p = document.getElementById('panel-novedades');
-      if(p){ p.open = true; p.scrollIntoView({behavior:'smooth', block:'start'}); }
-    }
-    return true;
-  }
-  renderEstadoDatos();
-  return false;
-}
-/* Estado del robot en GitHub. Se consulta al abrir la página y, mientras se espera una
-   actualización, una vez por minuto. Si el robot no existe o falla, la página lo dice. */
-let robot = {estado:'desconocido', run:null};
-const RESULTADOS = {failure:'falló', timed_out:'se quedó sin tiempo', cancelled:'se canceló', startup_failure:'no pudo arrancar', action_required:'espera tu aprobación en GitHub'};
-async function consultarRobot(){
-  const repo = detectarRepo();
-  if(!repo) return robot;
-  try {
-    const r = await fetch(`https://api.github.com/repos/${repo.owner}/${repo.repo}/actions/workflows/actualizar.yml/runs?per_page=1`, {cache:'no-store'});
-    if(r.status === 404) robot = {estado:'falta', run:null};
-    else if(r.ok){
-      const j = await r.json();
-      const x = j && Array.isArray(j.workflow_runs) ? j.workflow_runs[0] : null;
-      robot = {estado:'listo', run: x ? {estado:x.status, resultado:x.conclusion, creado:x.created_at, url:x.html_url} : null};
-    }
-  } catch(e){}
-  return robot;
-}
-const haFallado = x => !!(x && x.estado === 'completed' && x.resultado && x.resultado !== 'success' && x.resultado !== 'skipped');
-function avisoFallo(x){
-  const que = RESULTADOS[x.resultado] || 'falló';
-  const url = /^https:\/\/github\.com\//.test(x.url || '') ? x.url : null;
-  return `La actualización del ${fmtFecha(x.creado)} ${que}.${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener">Abre el informe en GitHub</a> para ver qué pasó.` : ''} Sigues viendo los datos anteriores.`;
-}
-/* La espera se guarda en el aparato: si el iPhone recarga la página al volver de GitHub, sigue esperando. */
-const CLAVE_ESPERA = 'artcraft.espera';
-let temporizador = null, espera = null, vueltas = 0;
-function guardarEspera(){ try { espera ? localStorage.setItem(CLAVE_ESPERA, JSON.stringify(espera)) : localStorage.removeItem(CLAVE_ESPERA); } catch(e){} }
-function leerEspera(){
-  try { const e = JSON.parse(localStorage.getItem(CLAVE_ESPERA) || 'null'); return e && e.hasta > Date.now() ? e : null; } catch(e){ return null; }
-}
-function empezarEspera(e){
-  espera = e; vueltas = 0; guardarEspera();
-  if(temporizador) clearInterval(temporizador);
-  temporizador = setInterval(comprobarEspera, 30000);
-}
-function terminarEspera(){
-  if(temporizador) clearInterval(temporizador);
-  temporizador = null; espera = null; guardarEspera();
-}
-async function comprobarEspera(){
-  if(document.hidden || !espera) return;
-  if(Date.now() > espera.hasta){
-    terminarEspera();
-    mostrarAviso('Todavía no han llegado datos nuevos. Si en GitHub el robot ya ha terminado, recarga la página.');
-    return;
-  }
-  if(await cargarRemoto(true)){ terminarEspera(); return; }
-  if(vueltas++ % 2) return;
-  const x = (await consultarRobot()).run;
-  if(espera && haFallado(x) && Date.parse(x.creado) >= espera.desde - 60000){
-    terminarEspera();
-    mostrarAviso(avisoFallo(x));
-  }
-}
-document.getElementById('btn-actualizar').addEventListener('click', () => {
-  const repo = detectarRepo();
-  if(!repo){
-    mostrarAviso('El botón funcionará cuando la página esté publicada en GitHub con el robot instalado. Ahora ves los datos de la auditoría del 6 dic 2026, que van incluidos en la propia página.');
-    return;
-  }
-  if(robot.estado === 'falta'){
-    mostrarAviso('El robot no está instalado en tu repositorio de GitHub: falta el archivo <b>.github/workflows/actualizar.yml</b>. Sigues viendo los últimos datos guardados.');
-    consultarRobot();
-    return;
-  }
-  window.open(`https://github.com/${repo.owner}/${repo.repo}/actions/workflows/actualizar.yml`, '_blank', 'noopener');
-  mostrarAviso('En GitHub, toca <b>Run workflow</b> y vuelve aquí. Los datos nuevos aparecerán solos en unos 3 a 5 minutos.');
-  empezarEspera({desde: Date.now(), hasta: Date.now() + 12 * 60 * 1000, antes: fechaAhora});
-});
-document.addEventListener('visibilitychange', () => { if(!document.hidden && temporizador) comprobarEspera(); });
+
 /* ======================= BOTONES Y EFECTOS ======================= */
 // En el iPhone, el estado :active de los botones solo se ve si la página escucha los toques.
 document.addEventListener('touchstart', () => {}, {passive:true});
@@ -1150,7 +822,6 @@ function irAFichas(){
   const t = document.getElementById('t-imprenta');
   if(t) t.scrollIntoView({behavior: sinMovimiento ? 'auto' : 'smooth', block:'start'});
 }
-document.getElementById('btn-actualizar').addEventListener('click', e => hundir(e.currentTarget));
 document.getElementById('btn-desplegar').addEventListener('click', e => {
   hundir(e.currentTarget);
   document.querySelectorAll('details.app, details.sub').forEach(d => { d.open = true; });
@@ -1185,32 +856,29 @@ function animarCambio(d){
 }
 
 /* ======================= INICIO ======================= */
-fechaAhora = ultima().fecha;
-fechaBase = elegirBase();
-renderTodo();
-guardarVisto(fechaAhora);
-if(location.hash){
-  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if(el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView(); }
-}
+// Restos de la versión con robot: ya no se usan.
+try { localStorage.removeItem('artcraft.visto'); localStorage.removeItem('artcraft.espera'); } catch(e){}
+
 (async () => {
-  await cargarRemoto(false);
-  const e = leerEspera();
-  if(e && ultima().fecha > e.antes){
-    // Los datos llegaron mientras la página estaba cerrada.
-    try { localStorage.removeItem(CLAVE_ESPERA); } catch(x){}
-    if(porFecha(e.antes)){ fechaBase = e.antes; renderTodo(); }
-    mostrarAviso(`Han llegado datos nuevos del ${fmtFecha(ultima().fecha)}. En «Novedades» ves qué ha cambiado respecto a lo que tenías en pantalla.`, 'ok');
+  try {
+    const r = await fetch('datos/auditoria.json?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const datos = await r.json();
+    auditorias = (Array.isArray(datos.auditorias) ? datos.auditorias : [])
+      .filter(a => a && typeof a.fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(a.fecha))
+      .sort((a, b) => orden(a) < orden(b) ? 1 : orden(a) > orden(b) ? -1 : 0);
+    if(!auditorias.length) throw new Error('sin auditorías');
+  } catch(e){
+    const s = document.getElementById('sello');
+    if(s) s.innerHTML = '<span class="k mono">AUDITORÍA</span><span class="f mono">sin datos</span>';
+    mostrarAviso('No se han podido cargar los datos de la auditoría. Abre la página desde <a href="https://manelferrerg.github.io/artcraft/">manelferrerg.github.io/artcraft</a> y, si sigue fallando, recárgala.');
     return;
   }
-  if(e){
-    mostrarAviso('Esperando los datos del robot. Aparecerán solos en unos minutos.');
-    empezarEspera(e);
-    comprobarEspera();
-    return;
+  renderTodo();
+  if(location.hash){
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if(el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView(); }
   }
-  const x = (await consultarRobot()).run;
-  if(haFallado(x)) mostrarAviso(avisoFallo(x));
 })();
 })();
 </script>
