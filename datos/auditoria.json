@@ -3,6 +3,496 @@
  "nota": "Solo lo escribe la auditoría (cada lunes a las 8:00 o cuando Manel la pide). La más reciente va primero. Ver auditoria/LEEME.md.",
  "auditorias": [
   {
+   "fecha": "2026-12-21",
+   "hora": "07:40",
+   "tipo": "automatica",
+   "conclusion": "Para imprenta, sigue con tu Adobe 2020. Esta semana no hay versión nueva: DesignCraft sigue en la 0.23.0, en pre-alfa y con el mismo 47 % desde octubre. Ya convierte los colores a un perfil CMYK de destino que el PDF/X puede declarar como FOGRA39, pero esa conversión tiene fallos abiertos y el bloqueo de la alfa sigue sin su arreglo completo. Vuelve a valorarlo cuando el proyecto declare la beta.",
+   "novedades": [
+    "**Sin versión nueva:** DesignCraft sigue en la 0.23.0 y ninguna otra app cambia de versión, fase ni porcentaje desde la auditoría anterior. Los semáforos no cambian.",
+    "**Comprobado en el código:** el arreglo parcial del bloqueo de la alfa (PR #459) y la conversión a un perfil CMYK de destino (PR #2556) están dentro de la 0.23.0 publicada. El arreglo completo (PR #241) sigue abierto y sin integrar, y la hoja de ruta mantiene la alfa a 5–7 h.",
+    "Se han abierto 35 incidencias desde la auditoría anterior; ninguna sobre PDF/X, FOGRA, Pantone, sobreimpresión, catalán o Mac. Una nueva de gestión de color (#4688): si dos documentos llevan perfiles ICC distintos con el mismo nombre, los dos usan el que se cargó primero. También hay un aviso sin confirmar, desde Linux, de que la 0.23.0 no guarda el documento (#4726).",
+    "La lista «Check here first: known issues» (#3292) sigue sin actualizarse desde la 0.21.1.",
+    "**No se pudo comprobar esta semana:** la página de versiones de GitHub (se mantiene la fecha de publicación de la 0.23.0 que anotó la auditoría anterior; su etiqueta es de un día antes), la web getartcraft.com (se mantienen las 17 apps; la versión del lanzador, 0.21.0, sale de su etiqueta en GitHub) ni el texto de los artículos de prensa. Las búsquedas no muestran ninguna acción legal de Adobe contra ArtCraft, y la sección legal se mantiene."
+   ],
+   "suite": {
+    "appsWeb": 17,
+    "lanzador": "0.21.0",
+    "otras": "WordCraft (Word) · DeckCraft (PowerPoint) · GridCraft (Excel) · FigCraft (Figma) · SoundCraft (audio) · CADCraft (CAD) · Craft Anything"
+   },
+   "legal": [
+    "No hay constancia de que Adobe haya emprendido ninguna acción legal contra ArtCraft. En una [entrevista en Creative Bloq](https://creativebloq.com/features/a-universe-in-which-ai-replaces-folks-i-dont-see-it-how-adobe-is-protecting-its-creatives) de finales de noviembre, una directiva de Adobe dijo que estas alternativas de código abierto plantean dudas de seguridad y que Adobe responderá innovando y protegiendo su propiedad intelectual, sin anunciar ninguna medida concreta.",
+    "Los riesgos de marcas, de imitar la interfaz y de la ingeniería inversa de formatos son del proyecto, no de quien usa las apps. El código se publica con licencias MIT y Apache 2.0.",
+    "El blog oficial no publica nada desde enero de 2026, así que los cambios solo se pueden seguir en GitHub."
+   ],
+   "apps": {
+    "designcraft": {
+     "version": "0.23.0",
+     "fechaVersion": "2026-12-20",
+     "fase": "pre-alfa",
+     "pct": 47,
+     "incAbiertas": 1170,
+     "incCerradas": 803,
+     "veredicto": {
+      "nivel": "no",
+      "texto": "No sirve para imprenta"
+     },
+     "fuente": "auditoria",
+     "distancia": "Alfa: 5–7 h, a falta de un arreglo · Beta: ~28 puntos y 420–750 h",
+     "bloqueo": {
+      "resuelto": false,
+      "texto": "El marco de texto principal crea páginas que no se pueden borrar (#165). Desde la 0.23.0, las páginas y marcos borrados ya no reaparecen al momento (PR #459, comprobado en la versión publicada), pero pueden volver si cambias el texto. El arreglo completo (PR #241) sigue sin integrar y el proyecto no ha repetido su prueba de la alfa."
+     },
+     "req": {
+      "pdfx": {
+       "estado": "parcial",
+       "nota": "Exporta PDF/X-1a y PDF/X-4. No se ha validado con un verificador certificado y los metadatos siguen fallando en el Preflight de Acrobat (#1207)."
+      },
+      "fogra": {
+       "estado": "parcial",
+       "nota": "Desde la 0.23.0, Exportar PDF › Salida convierte a un perfil CMYK de destino que pasa a ser la intención de salida (PR #2556). Con el FOGRA39 incorporado se identifica como FOGRA39; con un perfil cargado escribe «Custom» (#1475). Sigue sin tomar el perfil CMYK de trabajo (#1206) y la conversión nueva tiene fallos abiertos (#4493, #4495)."
+      },
+      "cmyk": {
+       "estado": "no",
+       "nota": "La conversión al perfil de destino es nueva y tiene fallos abiertos: neutros oscuros lejos de la conversión exacta (#4490), degradados convertidos dos veces (#4360) y tintas nuevas en las zonas aplanadas (#4498). El PDF/X-1a ya aplica el propósito de interpretación y la compensación de punto negro, pero la incidencia general sigue abierta (#2570), y los efectos salen en RGB en el PDF/X-4 (#2917)."
+      },
+      "sobre": {
+       "estado": "si",
+       "nota": "El PDF la escribe en rellenos, trazos, texto y negro al 100 %, y desde la 0.23.0 también en bordes de celda, sombreado de párrafo y filetes. Falta comprobarla en imprenta, y la incidencia #1477 sigue abierta."
+      },
+      "sangrado": {
+       "estado": "si",
+       "nota": "Marcas de corte, sangrado y separaciones. La verificación previa avisa si se supera el límite de tinta total, y el nuevo panel Vista previa del acoplador muestra qué se convierte en imagen."
+      },
+      "pantone": {
+       "estado": "no",
+       "nota": "No trae bibliotecas de color (.acb), solo carga muestras .ase. Las tintas planas definidas en Lab pasan a RGB (#2761)."
+      },
+      "graficos": {
+       "estado": "parcial",
+       "nota": "Los TIFF en CMYK salen bien, y los .ai compatibles con PDF se ven y se exportan como vectores. Los EPS solo se ven a través de su previsualización: sin ella salen en blanco, porque no interpreta PostScript."
+      },
+      "idiomas": {
+       "estado": "parcial",
+       "nota": "Divide palabras en castellano, pero no en catalán. El corrector solo trae inglés: el castellano funciona si instalas un diccionario Hunspell. Nadie ha pedido el catalán en GitHub."
+      },
+      "composicion": {
+       "estado": "no",
+       "nota": "No se compara con InDesign. Con el mismo IDML corta las líneas de otra manera, y el texto puede ocupar más líneas y más páginas (#3822, #4488)."
+      },
+      "imprenta": {
+       "estado": "no",
+       "nota": "El proyecto la deja para la beta, junto con PDF/X-3 y los ajustes preestablecidos de Adobe (.joboptions)."
+      },
+      "mac": {
+       "estado": "nd",
+       "nota": "Hay descarga para Mac Intel y universal, firmada y notarizada. Nadie lo ha probado en un Mac Intel con Monterey como el tuyo."
+      }
+     },
+     "problemas": {
+      "issue": 3292,
+      "items": [
+       "Va lenta en documentos grandes o con muchas imágenes; las últimas versiones lo han mejorado en parte.",
+       "Al imprimir directamente no respetaba el tamaño de papel. La 0.23.0 ya muestra los tamaños de cada impresora, pero la lista del proyecto aún lo da por pendiente.",
+       "Las fuentes instaladas desde el lanzador de ArtCraft ya aparecen en los menús; no consta que aparezcan las de Adobe Fonts.",
+       "Algunos documentos guardados no se pueden volver a abrir (error «no such item»). Está corregido solo en parte.",
+       "Fallan las viñetas y las listas numeradas, aunque la 0.23.0 corrige parte de la numeración, y falta la opción de redefinir un estilo.",
+       "Los objetos anclados dentro de celdas de tabla no se dibujan.",
+       "No abre libros, bibliotecas ni fragmentos de InDesign (.indb, .indl, .idms)."
+      ]
+     },
+     "hace": [
+      "Exporta PDF/X-1a y PDF/X-4, y convierte los colores a un perfil CMYK de destino.",
+      "Abre y guarda IDML, y abre INDD convirtiéndolo antes por dentro.",
+      "Divide palabras en castellano.",
+      "Imprime con marcas, sangrado y PDF/X, y exporta páginas como imágenes en CMYK."
+     ],
+     "compat": [
+      {
+       "p": "Abre y guarda IDML, pero no se ha medido con ningún archivo real. El INDD solo lo abre, convirtiéndolo antes por dentro. Hay 204 incidencias abiertas que mencionan el IDML."
+      },
+      {
+       "tabla": {
+        "cabecera": [
+         "Formato",
+         "Abrir",
+         "Guardar",
+         "Estado"
+        ],
+        "filas": [
+         [
+          "IDML",
+          "si:SÍ",
+          "si:SÍ",
+          "Pruebas automáticas con archivos creados para la ocasión, y algunos IDML exportados revisados a mano en InDesign 2026. La prueba con archivos reales está pendiente: el proyecto la calcula en 60–100 h."
+         ],
+         [
+          "INDD / INDT",
+          "parcial:CONVERTIDO",
+          "no:NO",
+          "El conversor ([indd-utils](https://github.com/storytold/indd-utils)) reproduce el 96,9 % de los valores, pero nadie ha medido lo que DesignCraft dibuja después. Fallan los .inddc de la nube de Adobe (#3289). Ya conserva el texto en trayecto (#3522)."
+         ]
+        ]
+       }
+      },
+      {
+       "titulo": "Al devolver el archivo a InDesign (exportar IDML)",
+       "lista": [
+        "El IDML exportado aún no supera la validación del esquema de Adobe: 17 errores en un documento de una sola historia (#4080).",
+        "Si se borra un cambio sobre la página maestra, InDesign puede descartar todos los demás de esa página (#3533).",
+        "Los matices de color se guardan con un nombre que InDesign no reconoce, y por eso los muestra al 100 % (#3244).",
+        "Se pierden el recorte de los PDF colocados y los ajustes de la sombra paralela, y los trazos discontinuos cambian (#3316)."
+       ]
+      },
+      {
+       "titulo": "Al abrir un IDML",
+       "lista": [
+        "Desde la 0.23.0 conserva las sombras interiores, los resplandores, el bisel y el satinado (#3760), el texto en trayecto y las viñetas de fuentes de símbolos.",
+        "Se pierden las notas finales (#3941), y los marcos de texto con ajuste automático de altura no crecen (#4487).",
+        "Las líneas no se cortan igual que en InDesign, así que el texto puede quedar en otras líneas y cambiar el número de páginas (#3822, #4488)."
+       ]
+      },
+      {
+       "aviso": {
+        "titulo": "Con tu InDesign 2020:",
+        "texto": "DesignCraft genera el IDML pensando en InDesign 2026, y no se ha comprobado que InDesign 2020 lo abra sin perder nada. Para saberlo, haz esta prueba de 15 minutos:",
+        "pasos": [
+         "En InDesign 2020, exporta a IDML un trabajo real con estilos, páginas maestras, tablas e imágenes enlazadas.",
+         "Ábrelo en DesignCraft y vuelve a exportarlo como IDML.",
+         "Ábrelo en InDesign 2020 y compara estilos, maestras, tablas, fuentes, vínculos y número de páginas."
+        ]
+       }
+      }
+     ],
+     "senales": {},
+     "commits7d": 1035
+    },
+    "vectorcraft": {
+     "version": "0.26.0",
+     "fase": "alfa",
+     "pct": 67,
+     "veredicto": {
+      "nivel": "parcial",
+      "texto": "Solo para pruebas"
+     },
+     "fuente": "doc",
+     "distancia": "Beta: ~8 puntos y 170–270 h, con intercambio fiable de .ai",
+     "req": {
+      "ai_abrir": {
+       "estado": "parcial",
+       "nota": "Abre los .ai compatibles con PDF y lee sus datos de edición, pero el propio proyecto reconoce que el intercambio de .ai con archivos reales aún no es fiable."
+      },
+      "ai_guardar": {
+       "estado": "parcial",
+       "nota": "Guarda .ai compatible con PDF, aunque solo conserva los efectos vivos en objetos sencillos."
+      },
+      "pdfx": {
+       "estado": "parcial",
+       "nota": "Exporta PDF/X-1a, X-3 y X-4 con marcas, sangrado y perfil ICC, y tiene un panel de comprobación previa (fuentes, enlaces y resolución). No consta ninguna validación certificada ni prueba en imprenta."
+      },
+      "pantone": {
+       "estado": "no",
+       "nota": "No aparecen bibliotecas Pantone en su documentación. Sí conserva las tintas planas que traen tus .ai, EPS y PDF."
+      },
+      "psd": {
+       "estado": "nd",
+       "nota": "Exporta PSD por capas, pero no consta que Photoshop 2020 los abra sin problemas."
+      },
+      "mac": {
+       "estado": "nd",
+       "nota": "Versión universal (Intel y Apple silicon), firmada y notarizada."
+      },
+      "cmyk": {
+       "estado": "si",
+       "nota": "Documentos en CMYK, vista previa de separaciones e impresión por separaciones."
+      },
+      "sobre": {
+       "estado": "si",
+       "nota": "Conserva la sobreimpresión al abrir y exportar PDF y .ai, y hace reventados (Trap)."
+      },
+      "idiomas": {
+       "estado": "si",
+       "nota": "La interfaz está en castellano y en catalán."
+      }
+     },
+     "hace": [
+      "Dibujo y trazados, Buscatrazos, Generador de formas, apariencia, transparencia y texto con estilos y enlazado.",
+      "Abre documentos de Affinity."
+     ],
+     "compat": [
+      {
+       "lista": [
+        "**.ai:** abre los compatibles con PDF y lee sus datos de edición. Guarda .ai compatible con PDF, con los efectos vivos solo en objetos sencillos. El propio proyecto reconoce que el intercambio con archivos reales aún no es fiable.",
+        "**EPS:** abre y guarda, con su propio intérprete de PostScript.",
+        "**PDF:** abre, coloca y guarda, incluidos PDF/X-1a, X-3 y X-4.",
+        "**PSD:** exporta por capas, y abre PSD y PSB con sus capas."
+       ]
+      },
+      {
+       "tenue": "Nada de esto se ha probado con tus archivos de Illustrator 2020."
+      }
+     ],
+     "senales": {}
+    },
+    "photocraft": {
+     "version": "0.24.6",
+     "fase": "alfa",
+     "pct": 45,
+     "veredicto": {
+      "nivel": "no",
+      "texto": "No sirve para entregar PSD"
+     },
+     "fuente": "doc",
+     "distancia": "Beta: ~30 puntos y 1100–1800 h, con PSD fiable",
+     "req": {
+      "psd_guardar": {
+       "estado": "no",
+       "nota": "El propio proyecto reconoce que Photoshop aún no acepta de forma fiable los PSD que escribe (#9091, #11602), y ninguna prueba abre sus exportaciones en Photoshop."
+      },
+      "rendimiento": {
+       "estado": "parcial",
+       "nota": "Incumple 22 de sus 25 objetivos de rendimiento, según su hoja de ruta. En pruebas abre PSD de 2 GB y PSB de 4,4 GB."
+      },
+      "pantone": {
+       "estado": "nd",
+       "nota": "No aparece en su documentación."
+      },
+      "mac": {
+       "estado": "nd",
+       "nota": "Versión universal (Intel y Apple silicon), firmada y notarizada."
+      },
+      "psd_abrir": {
+       "estado": "si",
+       "nota": "Abre PSD y PSB con capas, estilos y texto editable. Al reabrirlos y guardarlos, 307 de 309 archivos de prueba se ven igual."
+      },
+      "cmyk": {
+       "estado": "si",
+       "nota": "Asigna y convierte perfiles ICC con los cuatro propósitos de interpretación y compensación de punto negro."
+      },
+      "prueba": {
+       "estado": "si",
+       "nota": "Prueba en pantalla y aviso de gama."
+      },
+      "tiff": {
+       "estado": "si",
+       "nota": "TIFF con capas y canales de tinta plana; PDF con las tintas planas como separaciones."
+      }
+     },
+     "hace": [
+      "Capas, máscaras, capas de ajuste, estilos, objetos inteligentes y texto editable.",
+      "Documentos RGB, CMYK, escala de grises y Lab a 8, 16 y 32 bits."
+     ],
+     "compat": [
+      {
+       "lista": [
+        "**PSD y PSB:** los abre con capas, estilos y texto editable. También los guarda, pero Photoshop no siempre los acepta (#9091, #11602).",
+        "**TIFF:** lee y escribe con capas y canales de tinta plana.",
+        "**PDF:** escribe las tintas planas como separaciones."
+       ]
+      },
+      {
+       "tenue": "Nada de esto se ha probado con tus archivos de Photoshop 2020."
+      }
+     ],
+     "senales": {}
+    },
+    "pdfcraft": {
+     "version": "0.23.2",
+     "fase": "alfa",
+     "pct": 50,
+     "veredicto": {
+      "nivel": "no",
+      "texto": "No sirve para preimpresión"
+     },
+     "fuente": "doc",
+     "distancia": "Beta: ~25 puntos y 400–700 h · Preflight y PDF/X: 65–115 h",
+     "req": {
+      "preflight": {
+       "estado": "no",
+       "nota": "No tiene comprobación previa: ni perfiles, ni correcciones, ni informes."
+      },
+      "pdfx": {
+       "estado": "no",
+       "nota": "Solo lee PDF/X: no los verifica ni los crea."
+      },
+      "produccion": {
+       "estado": "no",
+       "nota": "No tiene vista previa de salida, separaciones ni control de tinta total. El proyecto lo estima en 25–45 h."
+      },
+      "texto": {
+       "estado": "parcial",
+       "nota": "Puede corregir texto, pero el propio proyecto lo considera poco fiable."
+      },
+      "fidelidad": {
+       "estado": "nd",
+       "nota": "Dibuja las páginas con una biblioteca ajena mientras termina su propio motor, y no se ha comparado con Acrobat."
+      },
+      "mac": {
+       "estado": "nd",
+       "nota": "Versión universal (Intel y Apple silicon), firmada y notarizada."
+      },
+      "organizar": {
+       "estado": "si",
+       "nota": "Organiza, combina y divide páginas."
+      },
+      "comentarios": {
+       "estado": "si",
+       "nota": "Casi todos los tipos de comentario, útiles para pruebas con clientes."
+      }
+     },
+     "hace": [
+      "Formularios, contraseñas, tachado de datos confidenciales y firmas básicas.",
+      "Imprime desde la app de escritorio."
+     ],
+     "compat": [
+      {
+       "lista": [
+        "**PDF/X:** solo los lee.",
+        "**PDF/A:** los verifica y los convierte en parte.",
+        "**Perfiles de comprobación previa de Acrobat (.kfp):** no los usa."
+       ]
+      }
+     ],
+     "senales": {}
+    },
+    "lightcraft": {
+     "version": "0.23.0",
+     "fase": "alfa",
+     "pct": 62,
+     "distancia": "Beta: ~14 puntos y 340–600 h",
+     "retos": [
+      "El color de cada cámara está estimado, no medido.",
+      "Algunos RAW (CR3 poco comunes, HE NEF y ORF comprimido) solo se abren como vista previa."
+     ],
+     "hace": [
+      "Biblioteca de fotos y revelado RAW.",
+      "Importa catálogos de Lightroom, y lee y escribe XMP con los ajustes de revelado."
+     ],
+     "compat": [
+      {
+       "lista": [
+        "**Catálogos de Lightroom:** los importa.",
+        "**XMP:** los lee y los escribe."
+       ]
+      },
+      {
+       "tenue": "Sin probar con tu biblioteca."
+      }
+     ],
+     "senales": {}
+    },
+    "filmcraft": {
+     "version": "0.21.1",
+     "fase": "alfa",
+     "pct": 56,
+     "distancia": "Beta: ~19 puntos y 400–700 h, además de abrir .prproj",
+     "retos": [
+      "No abre proyectos de Premiere (.prproj).",
+      "No lee RAW de cámara."
+     ],
+     "hace": [
+      "Edición de vídeo, color y sonido.",
+      "Exporta H.264 MP4 y otros formatos, con aceleración por hardware en el Mac."
+     ],
+     "compat": [
+      {
+       "lista": [
+        "**.prproj:** no. Para pasar secuencias hay que usar XML de Final Cut 7, AAF u OTIO."
+       ]
+      }
+     ],
+     "senales": {}
+    },
+    "effectcraft": {
+     "version": "0.27.0",
+     "fase": "alfa",
+     "pct": 45,
+     "distancia": "Beta: ~30 puntos y 350–620 h",
+     "retos": [
+      "Es un proyecto muy reciente, y el propio proyecto aún no lo recomienda para trabajos de clientes.",
+      "No admite plugins de After Effects."
+     ],
+     "hace": [
+      "Gráficos en movimiento y efectos visuales, con 308 efectos."
+     ],
+     "compat": [
+      {
+       "lista": [
+        "**.aep:** la hoja de ruta ya anota importación y exportación, avisando de lo que se pierde, pero su README todavía dice que no admite formatos propietarios. Habrá que comprobarlo."
+       ]
+      }
+     ],
+     "senales": {}
+    },
+    "anicraft": {
+     "version": "0.4.0",
+     "fase": "alfa",
+     "faseTexto": "alfa temprana",
+     "pct": null,
+     "distancia": "Sin estimación publicada",
+     "retos": [
+      "No publica porcentaje de preparación ni hoja de ruta.",
+      "ActionScript limitado a lo básico de la línea de tiempo, y sin interpolaciones de movimiento desde XFL."
+     ],
+     "hace": [
+      "Animación vectorial 2D con línea de tiempo, interpolaciones clásicas y biblioteca.",
+      "Abre archivos .fla y XFL, importa SVG y exporta PNG y GIF animado."
+     ],
+     "compat": [
+      {
+       "lista": [
+        "**.fla y XFL:** los abre, pero sin interpolaciones de movimiento."
+       ]
+      }
+     ],
+     "senales": {}
+    },
+    "texturecraft": {
+     "version": "0.7.4",
+     "fase": "alfa",
+     "pct": 68,
+     "distancia": "Beta: ~7 puntos para llegar al 75 %, sin horas estimadas",
+     "retos": [
+      "No abre proyectos de Substance 3D Painter (.spp).",
+      "Su README habla de un 93 % del flujo de trabajo diario y su hoja de ruta, de un 68 % de preparación: miden cosas distintas."
+     ],
+     "hace": [
+      "Pintura de texturas 3D: capas, máscaras, materiales inteligentes, horneado y exportación con plantillas."
+     ],
+     "compat": [
+      {
+       "lista": [
+        "**.spp:** no lo abre. Es un objetivo futuro, solo de lectura."
+       ]
+      }
+     ],
+     "senales": {}
+    },
+    "materialcraft": {
+     "version": "0.5.1",
+     "fase": null,
+     "faseTexto": "sin fase declarada",
+     "pct": null,
+     "distancia": "Sin estimación: retiró sus porcentajes anteriores",
+     "retos": [
+      "No publica porcentaje ni fase.",
+      "De 546 casos medidos, 494 coinciden exactamente; la compatibilidad total con .sbs no está demostrada."
+     ],
+     "hace": [
+      "Materiales procedurales por nodos.",
+      "Abre archivos .sbs de Substance 3D Designer."
+     ],
+     "compat": [
+      {
+       "lista": [
+        "**.sbs:** los abre; 494 de 546 casos medidos coinciden exactamente, y no garantiza la ida y vuelta."
+       ]
+      }
+     ],
+     "senales": {}
+    }
+   }
+  },
+  {
    "fecha": "2026-12-20",
    "hora": "21:31",
    "tipo": "manual",
